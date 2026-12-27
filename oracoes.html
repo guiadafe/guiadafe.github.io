@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orações católicas</title>
+<meta name="theme-color" content="#f3ead8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700&display=swap">
+<style>
+:root{--bg:#f3ead8;--card:#fffaf0;--ink:#2b2a3a;--soft:#6b6475;--accent:#8b3040;--rule:#d9ccb0;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.1rem/1.65 'Literata',Georgia,serif}
+main{max-width:34rem;margin:0 auto;padding:1.2rem 16px 4rem}
+h1,h2,summary{font-family:'Alegreya',Georgia,serif;line-height:1.2}
+h1{font-size:2.3rem;text-align:center;margin:.2rem 0 1rem}
+h2{font-size:1.4rem;margin:1.8rem 0 0;color:var(--accent)}
+.desc{margin:0 0 .6rem;color:var(--soft);font-size:.95rem}
+.volta{color:var(--accent);font-weight:700;display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+input{width:100%;font:inherit;background:var(--card);border:2px solid var(--accent);border-radius:99px;min-height:52px;padding:0 1.2rem;color:var(--ink)}
+details{background:var(--card);border:2px solid var(--rule);border-radius:16px;margin:.55rem 0;padding:0 1rem}
+summary{cursor:pointer;font-weight:800;font-size:1.2rem;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:.6rem;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--accent);font-size:1.5rem}
+details[open] summary::after{content:"−"}
+details p{margin:.2rem 0 .9rem}
+.terco{display:block;text-align:center;margin-top:2rem;background:var(--accent);color:var(--bg);border-radius:99px;min-height:52px;line-height:52px;font-weight:700;text-decoration:none}
+</style></head><body><main>
+<a class="volta" href="https://guiadafe.github.io/">‹ Guia da Fé</a>
+<h1>Orações católicas</h1>
+<input id="q" type="search" placeholder="Pesquisar uma oração" aria-label="Pesquisar uma oração" autocomplete="off">
+<div id="lista"></div>
+<p id="nada" hidden>Nenhuma oração encontrada.</p>
+<a class="terco" href="terco.html">Rezar o Terço</a>
+</main>
+<script>
+// [grupo, descrição, [[título, parágrafos...]]]
+const ORACOES=[
+['Orações de base','As primeiras que todo católico aprende',[
+ ['Sinal da Cruz','Em nome do Pai, e do Filho, e do Espírito Santo. Amém.'],
+ ['Pai-Nosso','Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu.','O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.'],
+ ['Ave-Maria','Ave, Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus.','Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.'],
+ ['Glória ao Pai','Glória ao Pai, e ao Filho, e ao Espírito Santo. Como era no princípio, agora e sempre. Amém.'],
+ ['Creio','Creio em Deus Pai todo-poderoso, criador do céu e da terra; e em Jesus Cristo, seu único Filho, nosso Senhor; que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado.','Desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus, está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos.','Creio no Espírito Santo, na santa Igreja católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém.']]],
+['Para o dia a dia','Manhã, noite e mesa',[
+ ['Santo Anjo','Santo Anjo do Senhor, meu zeloso guardador, se a ti me confiou a piedade divina, sempre me rege, guarda, governa e ilumina. Amém.'],
+ ['Vinde, Espírito Santo','Vinde, Espírito Santo, enchei os corações dos vossos fiéis e acendei neles o fogo do vosso amor.','Enviai o vosso Espírito e tudo será criado. E renovareis a face da terra.','Oremos. Ó Deus, que instruístes os corações dos vossos fiéis com a luz do Espírito Santo, fazei que apreciemos retamente todas as coisas segundo o mesmo Espírito e gozemos da sua consolação. Por Cristo, nosso Senhor. Amém.'],
+ ['Antes das refeições','Abençoai-nos, Senhor, a nós e a estes alimentos que vamos tomar da vossa generosidade. Por Cristo, nosso Senhor. Amém.'],
+ ['Depois das refeições','Nós vos damos graças, Senhor, por todos os vossos benefícios. Vós que viveis e reinais para sempre. Amém.'],
+ ['Ato de contrição','Meu Deus, eu me arrependo de todo o coração de vos ter ofendido, porque sois tão bom e amável. Prometo, com a vossa graça, nunca mais pecar. Meu Jesus, misericórdia!']]],
+['A Maria','Para pedir a sua intercessão',[
+ ['Angelus (O Anjo do Senhor)','O Anjo do Senhor anunciou a Maria. E ela concebeu do Espírito Santo. Ave-Maria.','Eis aqui a serva do Senhor. Faça-se em mim segundo a vossa palavra. Ave-Maria.','E o Verbo se fez carne. E habitou entre nós. Ave-Maria.','Rogai por nós, santa Mãe de Deus. Para que sejamos dignos das promessas de Cristo.','Oremos. Infundi, Senhor, a vossa graça em nossos corações, para que, conhecendo pela anunciação do Anjo a encarnação de Cristo, vosso Filho, cheguemos, por sua paixão e cruz, à glória da ressurreição. Pelo mesmo Cristo, nosso Senhor. Amém.'],
+ ['Salve Rainha','Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas.','Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e depois deste desterro mostrai-nos Jesus, bendito fruto do vosso ventre, ó clemente, ó piedosa, ó doce sempre Virgem Maria.','Rogai por nós, santa Mãe de Deus. Para que sejamos dignos das promessas de Cristo.'],
+ ['Lembrai-vos','Lembrai-vos, ó piíssima Virgem Maria, que nunca se ouviu dizer que algum daqueles que recorreram à vossa proteção, imploraram a vossa assistência e reclamaram o vosso socorro fosse por vós desamparado.','Animado eu, pois, de igual confiança, a vós, ó Virgem entre todas singular, como à Mãe recorro; de vós me valho e, gemendo sob o peso dos meus pecados, me prostro aos vossos pés.','Não desprezeis as minhas súplicas, ó Mãe do Filho de Deus humanado, mas dignai-vos de as ouvir propícia e de me alcançar o que vos rogo. Amém.'],
+ ['À vossa proteção','À vossa proteção recorremos, santa Mãe de Deus. Não desprezeis as nossas súplicas em nossas necessidades, mas livrai-nos sempre de todos os perigos, ó Virgem gloriosa e bendita.']]],
+['Na Missa','Comunhão espiritual e ação de graças',[
+ ['Comunhão espiritual','Meu Jesus, eu creio que estais presente no Santíssimo Sacramento. Amo-vos sobre todas as coisas e desejo receber-vos em minha alma. Como agora não posso receber-vos sacramentalmente, vinde ao menos espiritualmente ao meu coração. Abraço-me convosco como se já estivésseis comigo e me uno inteiramente a vós. Não permitais que eu me separe de vós. Amém.'],
+ ['Alma de Cristo','Alma de Cristo, santificai-me. Corpo de Cristo, salvai-me. Sangue de Cristo, inebriai-me. Água do lado de Cristo, lavai-me. Paixão de Cristo, confortai-me.','Ó bom Jesus, ouvi-me. Dentro das vossas chagas, escondei-me. Não permitais que eu me separe de vós. Do espírito maligno, defendei-me.','Na hora da minha morte, chamai-me. E mandai-me ir para vós, para que com os vossos santos vos louve, por todos os séculos dos séculos. Amém.']]],
+['Jaculatórias','Orações de uma linha, para qualquer hora',[
+ ['Jesus, eu confio em vós','Jesus, eu confio em vós.'],
+ ['Sagrado Coração','Sagrado Coração de Jesus, eu confio em vós.'],
+ ['Manso e humilde','Jesus, manso e humilde de coração, fazei o meu coração semelhante ao vosso.'],
+ ['Meu Senhor e meu Deus','Meu Senhor e meu Deus! (Jo 20,28)'],
+ ['Tende piedade','Senhor Jesus Cristo, Filho de Deus, tende piedade de mim, pecador.'],
+ ['Doce Coração de Maria','Doce Coração de Maria, sede a minha salvação.']]],
+['Consagrações','Entregar-se a Deus por Maria',[
+ ['Consagração a Nossa Senhora','Ó minha Senhora e também minha Mãe, eu me ofereço inteiramente todo a vós. E, em prova da minha devoção para convosco, hoje vos dou os meus olhos, os meus ouvidos, a minha boca, o meu coração e inteiramente todo o meu ser.','E como assim sou vosso, ó incomparável Mãe, guardai-me e defendei-me como coisa e propriedade vossa. Lembrai-vos que vos pertenço, terna Mãe, Senhora nossa. Amém.']]],
+['Aos santos e anjos','Para pedir que rezem conosco',[
+ ['São Miguel Arcanjo','São Miguel Arcanjo, defendei-nos no combate, sede o nosso refúgio contra as maldades e ciladas do demônio. Ordene-lhe Deus, instantemente o pedimos, e vós, príncipe da milícia celeste, pela virtude divina, precipitai no inferno a satanás e aos outros espíritos malignos que andam pelo mundo para perder as almas. Amém.'],]]
+];
+
+const sem=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const lista=document.getElementById('lista');
+lista.innerHTML=ORACOES.map(([g,d,os])=>`<section><h2>${g}</h2><p class="desc">${d}</p>${os.map(([t,...ps])=>`<details><summary>${t}</summary>${ps.map(p=>`<p>${p}</p>`).join('')}</details>`).join('')}</section>`).join('');
+document.getElementById('q').addEventListener('input',e=>{
+  const q=sem(e.target.value.trim());let algum=false;
+  for(const sec of lista.children){let n=0;const grupo=sem(sec.querySelector('h2').textContent).includes(q);
+    for(const d of sec.querySelectorAll('details')){const ok=!q||grupo||sem(d.textContent).includes(q);d.hidden=!ok;if(ok)n++}
+    sec.hidden=!n;if(n)algum=true}
+  document.getElementById('nada').hidden=algum;
+});
+</script></body></html>
