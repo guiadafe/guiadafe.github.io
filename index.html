@@ -141,6 +141,10 @@ mark{background:#f4d27a;color:#2b2a3a;border-radius:3px}
 .achado{background:#f4d27a55;border-radius:8px}
 </style></head><body>
 <main id="mapa">
+<style>#abremenu{position:absolute;top:10px;left:10px;width:48px;height:48px;font-size:1.4rem;background:var(--card);border:1px solid var(--rule);border-radius:50%;z-index:2}#menusite{margin:0 auto 0 0;height:100%;max-height:100%;width:min(19rem,82vw);border:0;padding:1rem;background:var(--card);color:var(--ink)}#menusite::backdrop{background:rgba(43,42,58,.45)}#menusite a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;font:800 1.2rem var(--display)}#menusite button{min-width:46px;min-height:46px;border-radius:99px;border:1px solid var(--rule);background:none}#mapa{position:relative}#mapa .capa h1{padding:0 56px}</style>
+<button id="abremenu" type="button" aria-label="Abrir o menu" onclick="menusite.showModal()">☰</button>
+<dialog id="menusite" aria-label="Menu" onclick="if(event.target===this||event.target.closest('a,button'))this.close()"><button type="button" aria-label="Fechar o menu">✕</button><a href="santos.html">Santo do dia</a><a href="terco.html">Rezar o Terço</a><a href="oracoes.html">Orações</a></dialog>
+
  <div class="capa">
   <h1>Guia da Fé</h1>
   <form id="busca" role="search"><input id="q" type="search" placeholder="Pesquisar: palavra ou tema" aria-label="Pesquisar no Guia" autocomplete="off" enterkeyhint="search"></form>

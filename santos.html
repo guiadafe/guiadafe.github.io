@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santo do dia</title>
+<meta name="theme-color" content="#f3ead8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700&display=swap">
+<style>
+:root{--bg:#f3ead8;--card:#fffaf0;--ink:#2b2a3a;--soft:#6b6475;--accent:#8b3040;--rule:#d9ccb0;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.12rem/1.7 'Literata',Georgia,serif}
+header{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--card);border-bottom:1px solid var(--rule)}
+header strong{flex:1;text-align:center;font:800 1.25rem 'Alegreya',Georgia,serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:1px solid var(--rule);border-radius:99px;min-height:46px;min-width:46px;padding:0 1rem}
+#abrir{font-size:1.4rem;padding:0}
+main{max-width:34rem;margin:0 auto;padding:.8rem 16px 4rem}
+.datas{display:flex;gap:6px;align-items:center;justify-content:center}
+.datas input{min-height:46px;background:var(--card);border:1px solid var(--rule);border-radius:99px;padding:0 .7rem;font-size:1rem;min-width:0;flex:1;max-width:12rem}
+#quando{text-align:center;color:var(--accent);font-weight:700;margin:.6rem 0 0}
+h1{font:800 2rem/1.15 'Alegreya',Georgia,serif;text-align:center;margin:.2rem 0;text-wrap:balance}
+.quem{text-align:center;color:var(--soft);margin:0 0 .8rem}
+figure{margin:0 0 1rem}figure svg{width:100%;height:auto;display:block;border-radius:16px}
+.acoes{display:flex;gap:10px;justify-content:center;margin-top:1.4rem}
+.acoes button:first-child{background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700;min-width:8rem}
+#aviso{text-align:center;color:var(--soft)}
+.perto{display:block;width:100%;text-align:left;border-radius:16px;background:var(--card);padding:.8rem 1rem;margin:.6rem 0;font-weight:700}
+.perto small{display:block;font-weight:400;color:var(--soft)}
+dialog{margin:0 auto 0 0;height:100%;max-height:100%;width:min(19rem,82vw);border:0;padding:1rem;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(43,42,58,.45)}
+dialog a{display:flex;align-items:center;min-height:56px;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;font:800 1.2rem 'Alegreya',Georgia,serif}
+dialog a[aria-current]{color:var(--accent)}
+</style></head><body>
+<header><button id="abrir" aria-label="Abrir o menu">☰</button><strong>Santo do dia</strong><button id="hoje">Hoje</button></header>
+<dialog id="menu" aria-label="Menu"><button aria-label="Fechar o menu">✕</button>
+<a href="https://guiadafe.github.io/">Guia da Fé</a>
+<a href="#" aria-current="page">Santo do dia</a>
+<a href="https://guiadafe.github.io/terco.html">Rezar o Terço</a>
+<a href="https://guiadafe.github.io/oracoes.html">Orações</a>
+</dialog>
+<main><div class="datas"><button id="ant" aria-label="Dia anterior">‹</button><input type="date" id="data" aria-label="Escolher a data"><button id="prox" aria-label="Próximo dia">›</button></div>
+<p id="quando"></p><article id="santo"></article></main>
+<script>
+// 'MM-DD': [nome, quem é, parágrafos..., ] ; lenda é sempre dita como tradição ou lenda
+const SANTOS={
+'01-01':['Santa Maria, Mãe de Deus','Solenidade','No primeiro dia do ano a Igreja celebra o maior título de Maria: Mãe de Deus. O Concílio de Éfeso, em 431, confirmou que ela pode ser chamada assim porque o filho que nasceu dela é uma só pessoa, o Filho de Deus feito homem.','Honrar a Mãe é, antes de tudo, confessar quem é o Filho. Este é também o Dia Mundial da Paz.'],
+'01-17':['Santo Antão','Pai dos monges, † 356','Jovem rico do Egito, ouviu no Evangelho "vai, vende o que tens" e levou a sério. Deu os bens aos pobres e foi rezar no deserto, onde enfrentou grandes tentações.','Muitos o seguiram, e a vida monástica cristã ganhou força com ele. Santo Atanásio, que o conheceu, escreveu a sua vida.'],
+'01-20':['São Sebastião','Mártir em Roma, século III','Segundo a tradição, era soldado romano e usava o cargo para animar os cristãos presos. Descoberto, foi crivado de flechas, sobreviveu, voltou a enfrentar o imperador e foi morto a pauladas.','Os detalhes vêm de um relato escrito bem depois, mas o seu martírio e a veneração em Roma são antiquíssimos. É padroeiro do Rio de Janeiro.'],
+'01-21':['Santa Inês','Virgem e mártir em Roma','Ainda menina, por volta dos doze anos, preferiu morrer a renunciar a Cristo e à virgindade que lhe tinha consagrado.','Santo Ambrósio e outros autores antigos a louvaram. O cordeiro que aparece em suas imagens lembra o seu nome.'],
+'01-25':['Conversão de São Paulo','Festa','Saulo perseguia os cristãos. No caminho de Damasco, Cristo lhe apareceu e perguntou: "Saulo, Saulo, por que me persegues?" (At 9,4).','Cego por três dias, foi batizado e se tornou o grande apóstolo dos pagãos. Ninguém está longe demais para a graça.'],
+'01-28':['Santo Tomás de Aquino','Doutor da Igreja, † 1274','Frade dominicano italiano, contra a vontade da família. Calado e corpulento, os colegas o chamavam de "boi mudo".','Escreveu a Suma Teológica, mostrando que fé e razão vêm do mesmo Deus e não se contradizem. No fim da vida disse que tudo o que escrevera parecia palha diante do que tinha contemplado.'],
+'01-31':['São João Bosco','Pai e mestre da juventude, † 1888','Padre de Turim, recolheu meninos pobres e abandonados das ruas e lhes deu casa, ofício e fé.','Ensinava que se educa pela razão, pela religião e pelo carinho, sem castigo violento. Fundou os Salesianos.'],
+'02-02':['Apresentação do Senhor','Festa, Nossa Senhora das Candeias','Quarenta dias depois do Natal, Maria e José levam o Menino ao Templo. O velho Simeão o toma nos braços e o chama de "luz para iluminar as nações" (Lc 2,32).','Por isso neste dia se abençoam velas.'],
+'02-03':['São Brás','Bispo e mártir, século IV','Bispo de Sebaste, na Armênia, morto por causa da fé.','Conta a tradição que salvou um menino engasgado com uma espinha. Daí vem a bênção da garganta que se dá neste dia.'],
+'02-11':['Nossa Senhora de Lourdes','Aparições de 1858','Na França, Nossa Senhora apareceu dezoito vezes à jovem Bernadette Soubirous, pobre e quase sem estudo, e se apresentou como a Imaculada Conceição.','A Igreja reconheceu as aparições em 1862. Lourdes é lugar de oração pelos doentes, e este é o Dia Mundial do Enfermo.'],
+'03-17':['São Patrício','Apóstolo da Irlanda, século V','Nascido na Grã-Bretanha, foi levado como escravo para a Irlanda ainda jovem. Fugiu, preparou-se e voltou para anunciar Cristo ao povo que o tinha escravizado.','A história do trevo para explicar a Trindade é uma tradição tardia.'],
+'03-19':['São José','Esposo de Maria, solenidade','Homem justo, carpinteiro, guardou Maria e Jesus. O Evangelho não registra nenhuma palavra sua, só a sua obediência: acordou e fez o que o anjo mandou.','É o padroeiro da Igreja, das famílias, dos trabalhadores e da boa morte.'],
+'03-25':['Anunciação do Senhor','Solenidade','O anjo Gabriel anuncia a Maria, ela responde "faça-se em mim segundo a tua palavra", e o Verbo se faz carne (Lc 1,26-38).','Cai nove meses antes do Natal.'],
+'04-23':['São Jorge','Mártir, por volta do ano 303','Soldado cristão morto pela fé, muito venerado desde os primeiros séculos, sobretudo no Oriente e em Lida, na Palestina.','O combate com o dragão é lenda que surgiu séculos depois, e vale como imagem da luta contra o mal. Sabemos pouco da sua vida, mas o seu culto é muito antigo.'],
+'04-25':['São Marcos','Evangelista','Companheiro de Paulo e depois de Pedro, escreveu o segundo Evangelho. A tradição antiga diz que registrou a pregação de Pedro.','O leão é o seu símbolo.'],
+'04-29':['Santa Catarina de Sena','Doutora da Igreja, † 1380','Leiga dominicana, cuidava de doentes e presos, e mal tinha estudado. Escreveu e ditou cartas a reis e papas.','Ajudou a convencer o Papa Gregório XI a voltar de Avinhão para Roma. Amava a Igreja a ponto de corrigi-la sem abandoná-la.'],
+'05-03':['São Filipe e São Tiago','Apóstolos','Filipe pediu: "Senhor, mostra-nos o Pai", e ouviu: "Quem me viu, viu o Pai" (Jo 14,8-9).','Tiago, filho de Alfeu, é celebrado com ele.'],
+'05-13':['Nossa Senhora de Fátima','Aparições de 1917','Em Portugal, Nossa Senhora apareceu seis vezes a três pastorinhos, Lúcia, Francisco e Jacinta, pedindo oração do terço, penitência e conversão.','Em 13 de outubro, dezenas de milhares de pessoas viram o sinal do sol. A Igreja reconheceu as aparições em 1930.'],
+'05-22':['Santa Rita de Cássia','Esposa, mãe, viúva e religiosa','Sofreu num casamento difícil, perdeu o marido assassinado e rezou para que os filhos não se vingassem. Depois entrou num convento agostiniano.','É invocada nas causas impossíveis.'],
+'06-13':['Santo Antônio','De Lisboa e de Pádua, † 1231','Português, fez-se franciscano desejando o martírio. Revelou-se um pregador extraordinário e conhecedor profundo da Bíblia, e é Doutor da Igreja.','A fama de casamenteiro e de achar coisas perdidas vem da devoção popular. O pão dos pobres lembra a sua caridade.'],
+'06-24':['Nascimento de São João Batista','Solenidade','Filho de Isabel e Zacarias, preparou o caminho do Senhor e apontou: "Eis o Cordeiro de Deus" (Jo 1,29).','Disse de si mesmo: "É preciso que ele cresça e eu diminua" (Jo 3,30). Morreu mártir por denunciar o pecado de Herodes.'],
+'06-29':['São Pedro e São Paulo','Apóstolos, solenidade','Pedro, o pescador que negou e depois amou até o fim, recebeu as chaves (Mt 16,18-19). Paulo levou o Evangelho às nações.','Os dois deram a vida em Roma. No Brasil a solenidade costuma ser celebrada no domingo próximo.'],
+'07-16':['Nossa Senhora do Carmo','Memória','O nome vem do monte Carmelo, onde viveram eremitas que deram origem aos carmelitas.','A tradição liga a ela o escapulário, sinal de quem quer viver sob a proteção de Maria e imitar as suas virtudes.'],
+'07-22':['Santa Maria Madalena','Apóstola dos apóstolos, festa','Libertada por Jesus, seguiu-o até a cruz. Foi a primeira a ver o Ressuscitado e a levar a notícia aos discípulos (Jo 20,11-18).','O Evangelho não diz que ela tenha sido prostituta. Essa identificação veio depois.'],
+'07-26':['São Joaquim e Santa Ana','Pais de Maria','A Bíblia não fala deles. Os nomes vêm de um escrito antigo, o Protoevangelho de Tiago, que não é Escritura.','A Igreja os honra como avós de Jesus, e este é o dia dos avós.'],
+'07-31':['Santo Inácio de Loyola','Fundador dos jesuítas, † 1556','Soldado espanhol, ferido numa batalha, leu a vida de Cristo e dos santos durante a recuperação e mudou de rumo.','Escreveu os Exercícios Espirituais. Seu lema: tudo para a maior glória de Deus.'],
+'08-04':['São João Maria Vianney','O Cura d\'Ars, † 1859','Teve muita dificuldade nos estudos. Enviado a uma aldeia pouco fervorosa, passava horas e horas no confessionário, e multidões vinham de longe.','É o padroeiro dos párocos.'],
+'08-10':['São Lourenço','Diácono e mártir, † 258','Cuidava dos bens da Igreja de Roma em favor dos pobres.','Conta a tradição que, cobrado a entregar os tesouros, apresentou os pobres. A morte na grelha também vem da tradição.'],
+'08-11':['Santa Clara','Virgem, † 1253','Jovem nobre de Assis, deixou tudo para seguir a pobreza de Francisco e fundou as clarissas.','Contra pressões, defendeu até o fim o direito de viver sem posses.'],
+'08-13':['Santa Dulce dos Pobres','O anjo bom da Bahia, † 1992','Freira de Salvador, começou abrigando doentes num galinheiro do convento, e dali nasceu um grande hospital.','Canonizada em 2019, é a primeira santa nascida no Brasil.'],
+'08-15':['Assunção de Maria','Solenidade','Terminada a vida na terra, Maria foi elevada ao céu em corpo e alma. A fé é antiga e foi definida por Pio XII em 1950.','Nela vemos o destino que Deus preparou para nós. No Brasil costuma ser celebrada no domingo.'],
+'08-27':['Santa Mônica','Mãe de Santo Agostinho, † 387','Rezou e chorou durante anos pela conversão do filho e do marido, sem desistir.','Viu os dois batizados. É consolo para quem reza por alguém da família.'],
+'08-28':['Santo Agostinho','Bispo e Doutor, † 430','Inteligente e inquieto, andou longe de Deus até se converter e ser batizado por Santo Ambrósio. Foi bispo de Hipona, no norte da África.','Escreveu as Confissões: "Fizeste-nos para ti, e o nosso coração está inquieto enquanto não descansa em ti."'],
+'09-08':['Natividade de Nossa Senhora','Festa','A Igreja celebra o nascimento de Maria, a aurora que anuncia o Salvador.'],
+'09-21':['São Mateus','Apóstolo e evangelista','Cobrador de impostos, malvisto pelo povo. Jesus disse "segue-me", e ele se levantou e o seguiu (Mt 9,9).','A tradição lhe atribui o primeiro Evangelho.'],
+'09-23':['São Pio de Pietrelcina','Padre Pio, † 1968','Capuchinho italiano que trouxe no corpo as chagas de Cristo por cinquenta anos. Passava o dia confessando.','Fundou a Casa Alívio do Sofrimento, um grande hospital.'],
+'09-27':['São Vicente de Paulo','Pai dos pobres, † 1660','Padre francês que organizou a caridade: missões no campo, cuidado de crianças abandonadas, presos e doentes.','Neste dia o povo também festeja São Cosme e São Damião, irmãos médicos e mártires.'],
+'09-29':['São Miguel, São Gabriel e São Rafael','Arcanjos, festa','Miguel, "quem como Deus?", combate o mal (Ap 12,7). Gabriel leva o anúncio a Maria. Rafael acompanha Tobias e cura (Tb 12,15).'],
+'09-30':['São Jerônimo','Doutor da Igreja, † 420','Traduziu a Bíblia para o latim, a Vulgata, estudando hebraico e grego. Viveu em Belém.','Tinha gênio forte e muita penitência. Dele é a frase: "Ignorar as Escrituras é ignorar Cristo."'],
+'10-01':['Santa Teresinha do Menino Jesus','Doutora da Igreja, † 1897','Entrou no Carmelo aos quinze anos e morreu aos vinte e quatro, de tuberculose. Nunca saiu em missão, mas é padroeira das missões.','Ensinou o pequeno caminho: fazer as coisas pequenas com grande amor.'],
+'10-04':['São Francisco de Assis','† 1226','Filho de comerciante, deixou a riqueza para viver o Evangelho ao pé da letra, pobre e alegre.','Amou os pobres, os leprosos e as criaturas, e recebeu as chagas de Cristo. Amou também a Igreja e obedeceu a ela.'],
+'10-12':['Nossa Senhora Aparecida','Padroeira do Brasil, solenidade','Em 1717, três pescadores tiraram do rio Paraíba do Sul uma pequena imagem de Nossa Senhora da Conceição, primeiro o corpo, depois a cabeça. Em seguida a rede se encheu de peixes.','Escurecida pelo tempo, a imagem está hoje no grande Santuário de Aparecida.'],
+'10-15':['Santa Teresa de Jesus','De Ávila, Doutora da Igreja, † 1582','Reformou o Carmelo e ensinou a rezar como quem conversa com um amigo.','"Nada te perturbe, nada te espante. Só Deus basta."'],
+'10-18':['São Lucas','Evangelista','Médico e companheiro de Paulo, escreveu o terceiro Evangelho e os Atos dos Apóstolos. É quem mais nos conta sobre a infância de Jesus.'],
+'10-22':['São João Paulo II','Papa, † 2005','Polonês, sofreu a ocupação nazista e o comunismo. Papa por quase vinte e sete anos, percorreu o mundo, três vezes o Brasil.','Sobreviveu a um atentado e perdoou quem atirou.'],
+'10-25':['Santo Antônio de Sant\'Ana Galvão','Frei Galvão, † 1822','Franciscano de Guaratinguetá, construiu o Mosteiro da Luz, em São Paulo, e era procurado pelos doentes.','Foi o primeiro santo nascido no Brasil, canonizado em 2007.'],
+'10-28':['São Simão e São Judas','Apóstolos','Simão era chamado o Zelote. Judas Tadeu, muito invocado nas causas difíceis, não é Judas Iscariotes.'],
+'11-01':['Todos os Santos','Solenidade','A Igreja festeja a multidão dos que já estão com Deus, conhecidos ou não. A santidade é para todos. No Brasil costuma ser celebrada no domingo.'],
+'11-02':['Fiéis Defuntos','Finados','Rezamos pelos que morreram e ainda se purificam para ver a Deus. É um ato de amor que a morte não interrompe (2Mc 12,44-46).'],
+'11-22':['Santa Cecília','Mártir em Roma','Mártir muito venerada desde os primeiros séculos. O relato da sua vida é tardio e tem traços lendários.','Desse relato, que fala dela cantando a Deus no coração, veio o título de padroeira dos músicos.'],
+'11-30':['Santo André','Apóstolo','Irmão de Pedro, foi um dos primeiros a seguir Jesus, e correu para contar ao irmão: "Encontramos o Messias" (Jo 1,41).','A tradição diz que morreu numa cruz em forma de X.'],
+'12-03':['São Francisco Xavier','Missionário, † 1552','Companheiro de Inácio, levou o Evangelho à Índia e ao Japão, e morreu às portas da China.','É padroeiro das missões.'],
+'12-06':['São Nicolau','Bispo de Mira, século IV','Bispo conhecido pela generosidade. Conta a tradição que jogou em segredo bolsas de ouro para salvar três moças pobres.','Dele nasceu, muito depois, a figura do Papai Noel.'],
+'12-08':['Imaculada Conceição','Solenidade','Maria foi preservada do pecado original desde o primeiro instante, por graça e pelos méritos de Cristo. Ela também foi salva por ele.','Pio IX definiu o dogma em 1854.'],
+'12-12':['Nossa Senhora de Guadalupe','Padroeira da América Latina','Em 1531, no México, a Virgem apareceu ao indígena João Diego. Segundo a tradição, a sua imagem ficou impressa no manto dele, que se venera até hoje.'],
+'12-13':['Santa Luzia','Virgem e mártir, † 304','Jovem de Siracusa, morta por não renegar a fé. O seu nome lembra a luz, e por isso é invocada para os olhos.','A história dos olhos arrancados é lenda posterior.'],
+'12-25':['Natal do Senhor','Solenidade','"E o Verbo se fez carne e habitou entre nós" (Jo 1,14). Deus nasce criança, pobre, para que ninguém tenha medo de se aproximar.'],
+'12-26':['Santo Estêvão','Primeiro mártir, festa','Um dos sete diáconos, cheio de fé. Apedrejado, rezou pelos que o matavam: "Senhor, não lhes atribuas este pecado" (At 7,60).','Saulo, o futuro São Paulo, estava ali.'],
+'12-27':['São João Evangelista','Apóstolo, o discípulo amado','Pescador, irmão de Tiago. Reclinou a cabeça no peito de Jesus, ficou ao pé da cruz e ali recebeu Maria como mãe (Jo 19,26-27).','A tradição lhe atribui o quarto Evangelho, três cartas e o Apocalipse, e conta que morreu muito velho em Éfeso, repetindo: "Filhinhos, amai-vos uns aos outros." Quando o dia 27 cai no domingo, como em 2026, a liturgia celebra a Sagrada Família.'],
+'12-28':['Santos Inocentes','Mártires, festa','Os meninos de Belém que Herodes mandou matar ao procurar Jesus (Mt 2,16-18).','Não falaram de Cristo, mas morreram no lugar dele. Hoje lembramos também as crianças que sofrem violência.'],
+'12-29':['São Tomás Becket','Bispo e mártir, † 1170','Amigo e chanceler do rei Henrique II da Inglaterra. Feito arcebispo de Cantuária, mudou de vida e defendeu a liberdade da Igreja contra o amigo.','Foi assassinado dentro da sua catedral.'],
+'12-31':['São Silvestre I','Papa, † 335','Foi papa no tempo de Constantino, quando a Igreja saía das perseguições, e nesses anos se reuniu o Concílio de Niceia.','Sabemos pouco dele com certeza. As histórias de que curou e batizou o imperador são lendas.']
+};
+
+/* desenho: figura com auréola, cor da veste e o sinal que identifica o santo */
+const A={ // sinal: desenhado à direita, centro (292,190)
+ cruz:'<path d="M286 110h12v34h24v12h-24v110h-12V156h-24v-12h24z" fill="#8a6a3a"/>',
+ livro:'<path d="M262 178q18-10 30 2q12-12 30-2v48q-18-8-30 2q-12-10-30-2z" fill="#fffaf0" stroke="#8b3040" stroke-width="4"/><path d="M292 180v46" stroke="#8b3040" stroke-width="3"/>',
+ lirio:'<path d="M292 270V160" stroke="#4d7a4a" stroke-width="6"/><g fill="#fffdf5" stroke="#b9822f" stroke-width="2"><path d="M292 165q-26-8-22-42q18 10 22 26q4-16 22-26q4 34-22 42z"/><path d="M292 160q-9-22 0-44q9 22 0 44z"/></g>',
+ aguia:'<g fill="#6b4a2e"><path d="M292 165q-14-4-22 8l-26-14q0 40 36 46l-8 26h12l8-22l8 22h12l-8-26q36-6 36-46l-26 14q-8-12-22-8z"/><circle cx="292" cy="160" r="12"/></g><path d="M300 158l14 5-14 6z" fill="#e0b040"/>',
+ flechas:'<g stroke="#8a6a3a" stroke-width="5"><path d="M258 130l70 110M326 126l-62 118M268 190h66"/></g><g fill="#5a5a66"><path d="M258 130l-4-14 14 6zM326 126l8-12 2 16zM334 190l14-6v12z"/></g>',
+ cordeiro:'<g fill="#fffdf5" stroke="#9a8f7a" stroke-width="3"><ellipse cx="290" cy="222" rx="34" ry="22"/><circle cx="262" cy="202" r="15"/><path d="M272 240v26M290 244v24M310 238v28"/></g><circle cx="258" cy="200" r="2.5"/>',
+ chaves:'<g stroke="#b9822f" stroke-width="8" fill="none"><circle cx="276" cy="145" r="17"/><path d="M284 160l30 90M308 232l16-5M314 250l16-5"/></g><g stroke="#8d93a3" stroke-width="7" fill="none"><path d="M320 120l-50 140M262 232l32 12"/></g>',
+ coracao:'<path d="M292 232q-44-28-40-56q4-24 24-20q12 2 16 16q4-14 16-16q20-4 24 20q4 28-40 56z" fill="#a8323f"/><path d="M292 156q-10-16 0-30q12 14 0 30z" fill="#e08a30"/>',
+ rosas:'<g fill="#b8414f"><circle cx="276" cy="170" r="17"/><circle cx="308" cy="186" r="17"/><circle cx="282" cy="206" r="17"/></g><g fill="none" stroke="#f3c9cd" stroke-width="3"><circle cx="276" cy="170" r="7"/><circle cx="308" cy="186" r="7"/><circle cx="282" cy="206" r="7"/></g><path d="M292 215l-6 55" stroke="#4d7a4a" stroke-width="6"/>',
+ pomba:'<path d="M262 170q22 2 30 16q2-34 30-44q4 30-16 48q10 2 18 12q-24 4-36 0q-22-6-26-32z" fill="#fffdf5" stroke="#9a8f7a" stroke-width="3"/>',
+ palma:'<path d="M286 270q4-90 30-140" stroke="#4d7a4a" stroke-width="6" fill="none"/><g fill="#6a9a58"><path d="M316 130q-30 8-26 40q22-12 26-40zM306 158q-32 6-30 40q22-12 30-40zM298 190q-30 6-28 40q20-12 28-40zM316 134q18 22-10 44q-6-24 10-44z"/></g>',
+ menino:'<circle cx="286" cy="170" r="24" fill="#e8b88f"/><circle cx="286" cy="170" r="34" fill="none" stroke="#e0b040" stroke-width="4"/><path d="M262 196q24-10 48 0l8 54h-64z" fill="#fffdf5" stroke="#b9822f" stroke-width="3"/>',
+ estrela:'<path d="M292 120l12 34h36l-29 22 11 35-30-21-30 21 11-35-29-22h36z" fill="#e0b040"/>',
+ chama:'<path d="M292 240q-36-10-30-48q4-24 26-44q0 24 14 32q4-12 14-18q18 24 14 46q-6 30-38 32z" fill="#d9642e"/><path d="M292 236q-18-8-12-30q8-4 12-22q22 30 0 52z" fill="#f0c04a"/>'
+};
+const F={'01-01':['#3f5f95','menino',1],'01-17':['#6b5a46','cruz'],'01-20':['#8b3040','flechas'],'01-21':['#f0ead8','cordeiro',1],'01-25':['#7a3a3a','estrela'],'01-28':['#efe9da','livro'],'01-31':['#2f2f38','menino'],
+'02-02':['#3f5f95','menino',1],'02-03':['#8b3040','cruz'],'02-11':['#eef0f4','rosas',1],'03-17':['#3f7a52','cruz'],'03-19':['#7a5a3a','lirio'],'03-25':['#3f5f95','pomba',1],'04-23':['#8d93a3','palma'],'04-25':['#8b3040','livro'],'04-29':['#efe9da','lirio',1],
+'05-03':['#3f6a6a','livro'],'05-13':['#f4f1e6','estrela',1],'05-22':['#2f2f38','rosas',1],'06-13':['#6b4a2e','menino'],'06-24':['#8a6a3a','cordeiro'],'06-29':['#3f5f95','chaves'],'07-16':['#6b4a2e','estrela',1],'07-22':['#a8323f','cruz',1],'07-26':['#4d7a4a','menino',1],'07-31':['#2f2f38','chama'],
+'08-04':['#2f2f38','coracao'],'08-10':['#a8323f','palma'],'08-11':['#6b5a46','lirio',1],'08-13':['#3f5f95','coracao',1],'08-15':['#3f5f95','estrela',1],'08-27':['#4a4a58','coracao',1],'08-28':['#4a3a50','coracao'],'09-08':['#6a8ac0','estrela',1],'09-21':['#3f6a6a','livro'],'09-23':['#6b4a2e','cruz'],'09-27':['#2f2f38','coracao'],'09-29':['#8d93a3','chama'],'09-30':['#a8323f','livro'],
+'10-01':['#6b4a2e','rosas',1],'10-04':['#6b4a2e','pomba'],'10-12':['#2c4a80','estrela',1],'10-15':['#6b4a2e','pomba',1],'10-18':['#4d7a4a','livro'],'10-22':['#f4f1e6','cruz'],'10-25':['#4a5a70','coracao'],'10-28':['#7a5a3a','livro'],'11-01':['#b9822f','estrela'],'11-02':['#4a3a60','cruz'],'11-22':['#a8323f','rosas',1],'11-30':['#3f6a6a','cruz'],
+'12-03':['#2f2f38','chama'],'12-06':['#a8323f','estrela'],'12-08':['#6a8ac0','lirio',1],'12-12':['#3f7a70','rosas',1],'12-13':['#4d7a4a','palma',1],'12-25':['#3f5f95','menino',1],'12-26':['#a8323f','palma'],'12-27':['#8b3040','aguia'],'12-28':['#f0ead8','palma'],'12-29':['#8b3040','cruz'],'12-31':['#f4f1e6','chaves']};
+function desenho(k){
+  const [c,s,fem]=F[k];
+  return `<svg viewBox="0 0 400 300" role="img" aria-label="Ilustração"><rect width="400" height="300" fill="#efe0bd"/><circle cx="170" cy="112" r="92" fill="#f7ecd0"/><path d="M0 262q200-34 400 0v38H0z" fill="#c9ab74"/>
+  <circle cx="170" cy="106" r="58" fill="#f2cf6b" stroke="#b9822f" stroke-width="3"/>
+  ${fem?`<path d="M118 196q-6-132 52-132t52 132z" fill="${c}" stroke="#2b2a3a" stroke-opacity=".3" stroke-width="3"/>`:''}
+  <path d="M92 300q4-132 78-138q74 6 78 138z" fill="${c}" stroke="#2b2a3a" stroke-opacity=".3" stroke-width="3"/>
+  <ellipse cx="170" cy="120" rx="31" ry="38" fill="#e8b88f"/>
+  ${fem?`<path d="M139 116q2-40 31-40t31 40q-10-24-31-24t-31 24z" fill="#fffaf0"/>`:`<path d="M139 112q-2-36 31-34t31 34q-14-18-31-18t-31 18z" fill="#5a3d28"/>`}
+  <path d="M154 118q6-5 12 0M174 118q6-5 12 0M160 140q10 7 20 0" fill="none" stroke="#3a2a22" stroke-width="3" stroke-linecap="round"/>
+  ${A[s]}</svg>`;
+}
+const $=id=>document.getElementById(id);
+const MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const chave=d=>String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+chave(d);
+let dia=new Date();
+function outroComSanto(passo){const d=new Date(dia);do d.setDate(d.getDate()+passo);while(!SANTOS[chave(d)]);return d}
+function mostrar(){
+  if(window.speechSynthesis)speechSynthesis.cancel();
+  const k=chave(dia),s=SANTOS[k],quando=`${dia.getDate()} de ${MESES[dia.getMonth()]}`;
+  $('data').value=iso(dia);$('quando').textContent=quando;
+  if(s){const [nome,quem,...ps]=s;$('santo').innerHTML=`<h1>${nome}</h1><p class="quem">${quem}</p><figure>${desenho(k)}</figure>${ps.map(p=>`<p>${p}</p>`).join('')}<div class="acoes"><button id="ouvir">Ouvir</button><button id="enviar">Compartilhar</button></div><p id="aviso" role="status"></p>`;
+    $('ouvir').onclick=ouvir;$('enviar').onclick=enviar}
+  else{const a=outroComSanto(-1),p=outroComSanto(1);$('santo').innerHTML=`<h1>${quando}</h1><p>Este dia ainda não tem santo na nossa lista. Veja os mais próximos:</p>`+[a,p].map((d,i)=>`<button class="perto" data-d="${iso(d)}"><small>${d.getDate()} de ${MESES[d.getMonth()]}</small>${SANTOS[chave(d)][0]}</button>`).join('')}
+  scrollTo(0,0);
+}
+function texto(){const s=SANTOS[chave(dia)];return [s[0],s[1],...s.slice(2)].join('. ')}
+function ouvir(){const v=window.speechSynthesis;if(!v){$('aviso').textContent='Este aparelho não lê em voz alta.';return}
+  if(v.speaking){v.cancel();$('ouvir').textContent='Ouvir';return}
+  const u=new SpeechSynthesisUtterance(texto());u.lang='pt-BR';u.onend=()=>{const b=$('ouvir');if(b)b.textContent='Ouvir'};v.speak(u);$('ouvir').textContent='Parar'}
+async function enviar(){const t=texto();
+  try{if(navigator.share){await navigator.share({title:SANTOS[chave(dia)][0],text:t});return}}catch(e){if(e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(t);$('aviso').textContent='Texto copiado.'}catch(e){$('aviso').textContent='Não foi possível copiar neste aparelho.'}}
+const ir=v=>{const [a,m,d]=v.split('-').map(Number);dia=new Date(a,m-1,d);mostrar()};
+$('data').onchange=e=>{if(e.target.value)ir(e.target.value)};
+$('ant').onclick=()=>{dia.setDate(dia.getDate()-1);mostrar()};
+$('prox').onclick=()=>{dia.setDate(dia.getDate()+1);mostrar()};
+$('hoje').onclick=()=>{dia=new Date();mostrar()};
+$('santo').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)ir(b.dataset.d)});
+const menu=$('menu');
+$('abrir').onclick=()=>menu.showModal();
+menu.addEventListener('click',e=>{if(e.target===menu||e.target.closest('button,a'))menu.close()});
+mostrar();
+</script></body></html>
