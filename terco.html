@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rezar o Terço</title>
+<meta name="theme-color" content="#f3ead8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Terço">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,700;1,7..72,400&display=swap">
+<style>
+:root{--bg:#f3ead8;--card:#fffaf0;--ink:#2b2a3a;--soft:#6b6475;--accent:#8b3040;--rule:#d9ccb0;--ouro:#b9822f;--display:'Alegreya',Georgia,serif;--body:'Literata',Georgia,serif;color-scheme:light}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:1.05rem/1.6 var(--body);display:flex;flex-direction:column;overflow:hidden}
+button,a.btn{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance}
+#inicio{flex:1;overflow-y:auto;padding:1.2rem 16px 3rem}
+.col{max-width:30rem;margin:0 auto}
+.volta{color:var(--accent);font-weight:700;display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.capa{text-align:center}.capa h1{font-size:2.4rem;font-weight:800}
+.capa p{color:var(--soft);margin:.3rem 0 1.2rem}
+.misterio{display:block;width:100%;text-align:left;background:var(--card);border:2px solid var(--rule);border-radius:18px;padding:.9rem 1rem;margin:.7rem 0}
+.misterio b{display:block;font:800 1.3rem var(--display)}
+.misterio span{display:block;color:var(--soft);font-size:.9rem;line-height:1.4}
+.misterio.hoje{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.selo{display:inline-block;background:var(--accent);color:var(--bg);border-radius:99px;font-size:.75rem;font-weight:700;padding:0 .7rem;margin-bottom:.2rem}
+#continuar{border-style:dashed;border-color:var(--accent);text-align:center;color:var(--accent);font-weight:700}
+details{margin-top:1.4rem;color:var(--soft);font-size:.95rem}summary{cursor:pointer;min-height:44px;font-weight:700;color:var(--accent)}
+#reza{flex:1;min-height:0;display:flex;flex-direction:column}
+.barra{display:flex;align-items:center;gap:8px;padding:6px 10px;border-bottom:1px solid var(--rule);background:var(--card)}
+.barra button{background:none;border:1px solid var(--rule);border-radius:99px;min-height:44px;min-width:44px;padding:0 .8rem}
+.barra strong{flex:1;text-align:center;font:800 1.05rem/1.2 var(--display);min-width:0}
+.barra strong small{display:block;font:400 .78rem var(--body);color:var(--soft)}
+.progresso{height:4px;background:var(--rule)}#barrinha{height:100%;background:var(--accent);width:0;transition:width .25s}
+.palco{flex:1;min-height:0;display:flex;flex-direction:column}
+#terco{flex:1 1 52%;min-height:0;width:100%;touch-action:manipulation}
+.folha{flex:0 0 48%;min-height:0;display:flex;flex-direction:column;background:var(--card);border-top:1px solid var(--rule);border-radius:20px 20px 0 0}
+#texto{flex:1;min-height:0;overflow-y:auto;padding:.6rem 18px;font-size:1rem;line-height:1.5}
+#texto .onde{font-size:.8rem;font-weight:700;color:var(--ouro);text-transform:uppercase;letter-spacing:.04em;margin:0}
+#texto h2{font-size:1.25rem;font-weight:800;margin:.1rem 0 .4rem;color:var(--accent)}
+#texto p{margin:.3rem 0 .6rem}
+.anuncio{text-align:center}.anuncio .ref{font-size:.85rem;color:var(--soft)}
+.botoes{display:flex;gap:10px;padding:8px 14px calc(10px + env(safe-area-inset-bottom));max-width:36rem;width:100%;margin:0 auto}
+.botoes button{min-height:56px;border-radius:99px;border:1px solid var(--rule);background:var(--bg)}
+#antes{flex:0 0 32%}
+#depois{flex:1;background:var(--accent);border-color:var(--accent);color:var(--bg);font-weight:700;font-size:1.15rem}
+#antes:disabled{opacity:.35}
+.conta{cursor:pointer}
+.conta .b{fill:var(--card);stroke:var(--accent);stroke-width:1.8}
+.conta.feita .b{fill:var(--accent)}
+.conta.atual .b{fill:var(--ouro);stroke:var(--ink);stroke-width:2}
+.halo{fill:var(--ouro);opacity:.28}
+@media (prefers-reduced-motion:no-preference){.halo{animation:pulsa 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes pulsa{50%{transform:scale(1.25);opacity:.14}}}
+@media (min-width:760px) and (orientation:landscape){.palco{flex-direction:row}#terco{flex:1 1 50%;height:100%}.folha{flex:0 0 50%;border-radius:0;border-top:0;border-left:1px solid var(--rule);font-size:1.15rem}}
+</style></head><body>
+
+<main id="inicio"><div class="col">
+  <a class="volta" href="https://guiadafe.github.io/">‹ Guia da Fé</a>
+  <div class="capa"><h1>Rezar o Terço</h1><p id="hojeTxt">Escolha os mistérios</p></div>
+  <button class="misterio" id="continuar" hidden></button>
+  <div id="lista"></div>
+  <button class="misterio" data-q="rosario"><b>Rosário completo</b><span>Os quatro terços seguidos: gozosos, luminosos, dolorosos e gloriosos.</span></button>
+  <details><summary>Como se reza</summary>
+    <p>Toque em <b>Próxima</b> a cada oração rezada. A conta dourada mostra onde você está no terço, e o texto embaixo mostra o que rezar ali. Também dá para tocar numa conta para ir até ela.</p>
+    <p><b>Cruz:</b> Sinal da Cruz e Creio. <b>Primeira conta grande:</b> Pai-Nosso. <b>Três contas pequenas:</b> três Ave-Marias. <b>Conta grande seguinte:</b> Glória.</p>
+    <p><b>Cada dezena:</b> anuncia-se o mistério, reza-se o Pai-Nosso, dez Ave-Marias, o Glória e a oração "Ó meu Jesus".</p>
+    <p><b>No fim:</b> Salve Rainha e oração final.</p>
+  </details>
+</div></main>
+
+<section id="reza" hidden>
+  <div class="barra"><button id="sair" aria-label="Voltar à escolha dos mistérios">‹</button><strong id="titulo"></strong><button id="zerar" aria-label="Recomeçar do início">↺</button></div>
+  <div class="progresso"><div id="barrinha"></div></div>
+  <div class="palco">
+    <svg id="terco" viewBox="0 0 360 540" role="img" aria-label="Desenho do terço"></svg>
+    <div class="folha"><div id="texto" aria-live="polite"></div>
+      <div class="botoes"><button id="antes">Voltar</button><button id="depois">Próxima</button></div></div>
+  </div>
+</section>
+
+<script>
+const M={
+ gozosos:{nome:'Mistérios Gozosos',dias:'Segunda e sábado',d:[1,6],l:[
+  ['A anunciação do anjo a Maria','Lc 1,26-38','Maria diz sim a Deus, e o Verbo se faz carne.'],
+  ['A visita de Maria a Isabel','Lc 1,39-56','Maria leva Jesus no ventre e vai depressa servir.'],
+  ['O nascimento de Jesus em Belém','Lc 2,1-20','O Filho de Deus nasce pobre, numa manjedoura.'],
+  ['A apresentação de Jesus no Templo','Lc 2,22-38','Maria e José oferecem o Menino ao Pai.'],
+  ['O encontro de Jesus no Templo','Lc 2,41-52','Depois de três dias de busca, Jesus é achado nas coisas do Pai.']]},
+ luminosos:{nome:'Mistérios Luminosos',dias:'Quinta-feira',d:[4],l:[
+  ['O batismo de Jesus no rio Jordão','Mt 3,13-17','O céu se abre e o Pai diz: este é o meu Filho amado.'],
+  ['As bodas de Caná','Jo 2,1-12','A pedido de sua Mãe, Jesus faz da água vinho.'],
+  ['O anúncio do Reino e o convite à conversão','Mc 1,14-15','Convertei-vos e crede no Evangelho.'],
+  ['A transfiguração de Jesus','Lc 9,28-36','No monte, os discípulos veem a sua glória.'],
+  ['A instituição da Eucaristia','Mt 26,26-29','Isto é o meu corpo, isto é o meu sangue.']]},
+ dolorosos:{nome:'Mistérios Dolorosos',dias:'Terça e sexta',d:[2,5],l:[
+  ['A agonia de Jesus no Horto','Lc 22,39-46','Não se faça a minha vontade, mas a tua.'],
+  ['A flagelação de Jesus','Jo 19,1','Ele sofre no corpo por causa dos nossos pecados.'],
+  ['A coroação de espinhos','Mt 27,27-31','O verdadeiro Rei é coroado em meio a zombarias.'],
+  ['Jesus carrega a cruz até o Calvário','Lc 23,26-32','Jesus sobe o monte e Simão de Cirene o ajuda.'],
+  ['A crucifixão e morte de Jesus','Jo 19,18-30','Do alto da cruz ele nos dá sua Mãe e entrega o espírito.']]},
+ gloriosos:{nome:'Mistérios Gloriosos',dias:'Quarta e domingo',d:[3,0],l:[
+  ['A ressurreição de Jesus','Mt 28,1-10','Ele não está aqui: ressuscitou.'],
+  ['A ascensão de Jesus ao céu','At 1,6-11','Jesus sobe ao Pai e promete voltar.'],
+  ['A vinda do Espírito Santo','At 2,1-13','Em Pentecostes, a Igreja sai para anunciar.'],
+  ['A assunção de Maria ao céu','Lc 1,48-49','Aquela que acreditou é levada em corpo e alma à glória.'],
+  ['A coroação de Maria, Rainha do céu e da terra','Ap 12,1','Uma mulher vestida de sol, coroada de doze estrelas.']]}
+};
+const ORDEM=['gozosos','luminosos','dolorosos','gloriosos'];
+const ORD=['1º','2º','3º','4º','5º'];
+const DIAS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const P={
+ sinal:['Sinal da Cruz','Em nome do Pai, e do Filho, e do Espírito Santo. Amém.'],
+ creio:['Creio','Creio em Deus Pai todo-poderoso, criador do céu e da terra; e em Jesus Cristo, seu único Filho, nosso Senhor; que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus, está sentado à direita de Deus Pai todo-poderoso, donde há de vir a julgar os vivos e os mortos. Creio no Espírito Santo, na santa Igreja católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém.'],
+ pai:['Pai-Nosso','Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu.','O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.'],
+ ave:['Ave-Maria','Ave, Maria, cheia de graça, o Senhor é convosco; bendita sois vós entre as mulheres, e bendito é o fruto do vosso ventre, Jesus.','Santa Maria, Mãe de Deus, rogai por nós, pecadores, agora e na hora da nossa morte. Amém.'],
+ gloria:['Glória ao Pai','Glória ao Pai, e ao Filho, e ao Espírito Santo.','Como era no princípio, agora e sempre. Amém.'],
+ jesus:['Ó meu Jesus','Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem.'],
+ salve:['Salve Rainha','Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos, os degredados filhos de Eva; a vós suspiramos, gemendo e chorando neste vale de lágrimas.','Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei; e depois deste desterro mostrai-nos Jesus, bendito fruto do vosso ventre, ó clemente, ó piedosa, ó doce sempre Virgem Maria.','Rogai por nós, santa Mãe de Deus. Para que sejamos dignos das promessas de Cristo.'],
+ final:['Oração final','Oremos. Ó Deus, cujo Filho Unigênito, por sua vida, morte e ressurreição, nos obteve o prêmio da salvação eterna, concedei-nos, nós vos pedimos, que, meditando estes mistérios do santo Rosário da bem-aventurada Virgem Maria, imitemos o que contêm e alcancemos o que prometem. Pelo mesmo Cristo, nosso Senhor. Amém.']
+};
+
+/* ---------- desenho: posições das contas ---------- */
+const contas={}; // id -> {x,y,r}
+contas.cruz={x:180,y:500,r:20};
+contas.p0={x:180,y:461,r:10};
+[438,419,400].forEach((y,i)=>contas['a'+i]={x:180,y,r:7});
+contas.p1={x:180,y:376,r:10};
+contas.medalha={x:180,y:340,r:14};
+(function(){ // volta: elipse, saindo da medalha pela esquerda
+  const cx=180,cy=176,rx=158,ry=164,N=2000,pts=[];let total=0,ant;
+  for(let i=0;i<=N;i++){const t=Math.PI/2+i/N*2*Math.PI,p=[cx+rx*Math.cos(t),cy+ry*Math.sin(t)];
+    if(ant)total+=Math.hypot(p[0]-ant[0],p[1]-ant[1]);pts.push([p[0],p[1],total]);ant=p}
+  const itens=[];let u=1.7;
+  for(let d=0;d<5;d++){
+    if(d){u+=.55;itens.push(['g'+d,u,9.5]);u+=1.55}
+    for(let k=0;k<10;k++){itens.push(['d'+d+'_'+k,u,6.3]);u+=1}
+  }
+  const fim=u-1+1.7;
+  for(const [id,pos,r] of itens){const s=pos/fim*total,p=pts.find(q=>q[2]>=s);contas[id]={x:p[0],y:p[1],r}}
+})();
+const grande=d=>d?'g'+d:'medalha';
+
+/* ---------- roteiro ---------- */
+function roteiro(q){
+  const sets=q==='rosario'?ORDEM:[q],r=[];
+  const add=(conta,p,onde,extra)=>r.push(Object.assign({conta,p,onde},extra));
+  add('cruz','sinal','Na cruz');add('cruz','creio','Na cruz');
+  add('p0','pai','Primeira conta grande');
+  ['pela fé','pela esperança','pela caridade'].forEach((v,i)=>add('a'+i,'ave',`Conta pequena ${i+1} de 3, ${v}`,{set:0}));
+  add('p1','gloria','Conta grande antes da medalha');
+  sets.forEach((s,si)=>{
+    for(let d=0;d<5;d++){
+      const info={set:si,q:s,d},onde=`${ORD[d]} mistério`;
+      add(grande(d),'anuncio',`${onde}, ${d?'conta grande':'na medalha'}`,info);
+      add(grande(d),'pai',`${onde}, ${d?'conta grande':'na medalha'}`,info);
+      for(let k=0;k<10;k++)add('d'+d+'_'+k,'ave',`${onde}, Ave-Maria ${k+1} de 10`,info);
+      const c=grande((d+1)%5),l=d<4?'na conta grande seguinte':'de volta à medalha';
+      add(c,'gloria',`${onde}, ${l}`,info);add(c,'jesus',`${onde}, ${l}`,info);
+    }
+  });
+  add('medalha','salve','Na medalha',{set:sets.length-1});add('medalha','final','Na medalha',{set:sets.length-1});
+  add('cruz','sinal','Para terminar, na cruz',{set:sets.length-1});
+  return r;
+}
+
+/* ---------- tela ---------- */
+const $=id=>document.getElementById(id),svg=$('terco'),NS='http://www.w3.org/2000/svg';
+let qual,passos,i=0,trava;
+const hojeData=new Date(),hoje=hojeData.getDay(),chaveDia=hojeData.toDateString();
+const ler=()=>{try{return JSON.parse(localStorage.getItem('terco'))}catch(e){return null}};
+const gravar=v=>{try{v?localStorage.setItem('terco',JSON.stringify(v)):localStorage.removeItem('terco')}catch(e){}};
+const nomeDe=q=>q==='rosario'?'Rosário completo':M[q].nome;
+
+function inicio(){
+  $('reza').hidden=true;$('inicio').hidden=false;soltar();
+  const doDia=ORDEM.find(k=>M[k].d.includes(hoje));
+  $('hojeTxt').textContent=`Hoje é ${DIAS[hoje]}: dia dos ${M[doDia].nome.replace('Mistérios ','mistérios ').toLowerCase()}.`;
+  $('lista').innerHTML=[doDia,...ORDEM.filter(k=>k!==doDia)].map(k=>`<button class="misterio${k===doDia?' hoje':''}" data-q="${k}">${k===doDia?'<em class="selo">Hoje</em>':''}<b>${M[k].nome}</b><span>${M[k].dias}. ${M[k].l.map(x=>x[0]).join('; ')}.</span></button>`).join('');
+  const g=ler(),c=$('continuar');
+  c.hidden=!(g&&g.dia===chaveDia&&g.i>0);
+  if(!c.hidden){c.textContent=`Continuar de onde parei: ${nomeDe(g.q)}`;c.onclick=()=>abrir(g.q,g.i)}
+}
+function abrir(q,pos){
+  qual=q;passos=roteiro(q);i=Math.min(pos||0,passos.length-1);
+  $('inicio').hidden=true;$('reza').hidden=false;mostrar();prender();
+}
+function el(nome,at,pai){const e=document.createElementNS(NS,nome);for(const k in at)e.setAttribute(k,at[k]);if(pai)pai.appendChild(e);return e}
+function desenhar(){
+  svg.textContent='';
+  const atual=passos[i],set=atual.set||0;
+  const ordemFio=['medalha'];for(let d=0;d<5;d++){if(d)ordemFio.push('g'+d);for(let k=0;k<10;k++)ordemFio.push('d'+d+'_'+k)}
+  el('path',{d:'M'+ordemFio.map(id=>contas[id].x.toFixed(1)+' '+contas[id].y.toFixed(1)).join('L')+'Z M180 340V486',fill:'none',stroke:'#c9ab74','stroke-width':2},svg);
+  // feitas: no rosário completo, a volta recomeça a cada terço
+  const feitas=new Set(passos.slice(0,i).filter(p=>(p.set||0)===set||/^(cruz|p0|p1|a\d)$/.test(p.conta)).map(p=>p.conta));
+  for(const id in contas){
+    const c=contas[id],g=el('g',{class:'conta'+(id===atual.conta?' atual':feitas.has(id)?' feita':''),'data-c':id},svg);
+    if(id===atual.conta)el('circle',{class:'halo',cx:c.x,cy:c.y,r:c.r*2.2},g);
+    el('circle',{cx:c.x,cy:c.y,r:Math.max(c.r,8),fill:'transparent'},g);
+    if(id==='cruz')el('path',{class:'b',d:'M175 482h10v11h13v10h-13v28h-10v-28h-13v-10h13z'},g);
+    else el('circle',{class:'b',cx:c.x,cy:c.y,r:id===atual.conta?c.r*1.3:c.r},g);
+    if(id==='medalha')el('text',{x:c.x,y:c.y+5,'text-anchor':'middle','font-size':15,'font-weight':800,'font-family':'Alegreya,Georgia,serif',fill:id===atual.conta?'#2b2a3a':feitas.has(id)?'#fffaf0':'#8b3040'},g).textContent='M';
+  }
+  // centro da volta: o mistério em que se está
+  const t=(y,s,txt,cor,peso)=>el('text',{x:180,y,'text-anchor':'middle','font-size':s,'font-weight':peso||400,'font-family':'Alegreya,Georgia,serif',fill:cor},svg).textContent=txt;
+  const nome=atual.p==='anuncio'?`${ORD[atual.d]} mistério`:P[atual.p][0];
+  t(180,30,nome,'#8b3040',800);
+  if(atual.q&&atual.p!=='anuncio'){
+    t(146,17,`${ORD[atual.d]} mistério ${M[atual.q].nome.split(' ')[1].slice(0,-1).toLowerCase()}`,'#6b6475');
+    if(atual.p==='ave')t(214,22,`${+atual.conta.split('_')[1]+1} de 10`,'#b9822f',800);
+  }
+}
+function mostrar(){
+  const p=passos[i],o=P[p.p];
+  $('barrinha').style.width=(i/(passos.length-1)*100)+'%';
+  let h=`<p class="onde">${p.p==='ave'&&p.q?M[p.q].l[p.d][0]:p.onde}</p>`;
+  if(p.p==='anuncio'){const [n,ref,m]=M[p.q].l[p.d];h+=`<div class="anuncio"><p>Contemplemos:</p><h2>${n}</h2><p>${m}</p><p class="ref">${ref}</p></div>`}
+  else h+=`<h2>${o[0]}</h2>`+o.slice(1).map(x=>`<p>${x}</p>`).join('');
+  const fim=i===passos.length-1;
+  if(fim)h+=`<p><b>${qual==='rosario'?'Rosário':'Terço'} concluído.</b></p>`;
+  $('texto').innerHTML=h;$('texto').scrollTop=0;
+  $('titulo').innerHTML=`${nomeDe(qual)}<small>Oração ${i+1} de ${passos.length}</small>`;
+  $('antes').disabled=i===0;$('depois').textContent=fim?'Terminar':'Próxima';
+  desenhar();
+  gravar({q:qual,i,dia:chaveDia});
+}
+async function prender(){try{trava=await navigator.wakeLock.request('screen')}catch(e){}}
+function soltar(){if(trava){trava.release().catch(()=>{});trava=null}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('reza').hidden)prender()});
+
+$('inicio').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)abrir(b.dataset.q,0)});
+$('depois').onclick=()=>{if(i<passos.length-1){i++;mostrar();if(passos[i].conta!==passos[i-1].conta&&navigator.vibrate)navigator.vibrate(15)}else{gravar(null);inicio()}};
+$('antes').onclick=()=>{if(i){i--;mostrar()}};
+$('sair').onclick=inicio;
+$('zerar').onclick=()=>{i=0;mostrar()};
+svg.addEventListener('click',e=>{
+  const g=e.target.closest('[data-c]');if(!g)return;
+  const id=g.dataset.c,set=passos[i].set||0;
+  const onde=passos.map((p,n)=>[p,n]).filter(([p])=>p.conta===id&&((p.set||0)===set||/^(cruz|p0|p1|a\d)$/.test(id)));
+  if(!onde.length)return;
+  i=onde[0][1];mostrar();
+});
+document.addEventListener('keydown',e=>{if($('reza').hidden)return;if(e.key==='ArrowRight')$('depois').click();if(e.key==='ArrowLeft')$('antes').click()});
+inicio();
+</script>
+</body></html>
