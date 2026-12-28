@@ -1,0 +1,24 @@
+name: Gravar narração
+on:
+  push:
+    branches: [teste-voz-antonio]
+    paths: ["content/**", "scripts/**", ".github/workflows/generate-audio.yml"]
+permissions:
+  contents: write
+jobs:
+  gravar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --upgrade edge-tts
+      - run: python scripts/generate_audio.py
+      - name: Guardar o áudio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/audio
+          git diff --cached --quiet || git commit -m "Áudio gravado"
+          git push
