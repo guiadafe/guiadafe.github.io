@@ -1,0 +1,27 @@
+name: Gravar o Guia
+on:
+  push:
+    branches: [teste-voz-antonio]
+    paths: ["guia/**", "scripts/gravar_guia.py", ".github/workflows/gravar-guia.yml"]
+permissions:
+  contents: write
+jobs:
+  gravar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        lote: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --upgrade edge-tts numpy
+      - run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - run: python scripts/gravar_guia.py ${{ matrix.lote }} 4

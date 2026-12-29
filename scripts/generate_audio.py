@@ -55,4 +55,5 @@ async def main():
     if falhas:
         raise SystemExit("sem áudio: " + " ".join(falhas))
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

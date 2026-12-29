@@ -1,0 +1,54 @@
+Parte III. Kecharitomene: A Análise Gramatical do Maior Elogio Já Pronunciado.
+Toda a teologia da graça plena que vimos na parte anterior repousa, em última análise, sobre uma única palavra grega que o Anjo Gabriel pronunciou na Anunciação. Esta palavra é o argumento filológico mais poderoso do Novo Testamento em favor da Imaculada Conceição. Quando se compreende a estrutura gramatical desta palavra, o que parecia uma "saudação piedosa" revela-se uma definição teológica precisa, encriptada na gramática do grego koiné.
+Lucas, capítulo 1, versículo 28, Ave, cheia de graça (a plenitude da graça)
+Lucas, capítulo 1, versículo 28.
+“Entrando, o anjo disse-lhe: Ave, cheia de graça (Χαῖρε, κεχαριτωμένη, Chaíre, kecharitōmenē), o Senhor é contigo.”
+Contexto.
+A saudação do anjo Gabriel a Maria. Em grego, kecharitomene não é um adjetivo descritivo casual; é um particípio passivo perfeito do verbo charitóo ("encher de graça, agraciar plenamente"). É um particípio perfeito: diz uma graça já recebida e que permanece. A gramática não diz quando essa graça começou; quem o diz é a Igreja, que lê este título desde a conceição (Catecismo 491-492).
+O detalhe que escapa à maioria das traduções: Gabriel não usa o nome próprio de Maria. Ele substitui o nome dela pelo título kecharitomene, como se este fosse o nome pelo qual ela é conhecida no céu. Esta substituição é estruturalmente análoga aos casos bíblicos em que Deus muda o nome de uma pessoa para definir sua nova essência ontológica e missão (AbrãoAbraão, "Pai de multidões"; JacóIsrael, "o que luta com Deus"; SimãoPedro, "a pedra"). O "novo nome" de Maria diante de Deus é a Cheia de Graça.
+A estrutura gramatical decomposta.
+αβγ Anatomia de κεχαριτωμένη.
+RAIZ: charis (χάρις): "graça". É a palavra central da teologia paulina da salvação.
+VERBO DERIVADO: charitóo (χαριτόω): "encher de graça, transformar plenamente pela graça". Os verbos terminados em -óo no grego são em geral causativos: significam fazer que alguém tenha aquilo que a raiz diz. Como leukóo significa "embranquecer" (de leukos, branco), charitóo significa "tornar alguém agraciado".
+PREFIXO: ke- (κε-): Reduplicação característica do TEMPO PERFEITO no grego. Marca uma ação concluída no passado cujos efeitos permanecem ativos e fixos no presente.
+SUFIXO: -menē (-μένη): Identifica o PARTICÍPIO PASSIVO feminino singular nominativo. Indica que o sujeito (Maria) é o receptor passivo de uma ação divina.
+LEITURA TÉCNICA INTEGRAL: "Aquela que foi agraciada e permanece agraciada, por ação de Deus."
+Esta classificação técnica não é uma "leitura católica criativa" forçada sobre o texto. É a análise gramatical objetiva, confirmada por todas as principais referências acadêmicas usadas inclusive em seminários protestantes: a Strong's Exhaustive Concordance (código G5487), o Thayer's Greek Lexicon (que classifica explicitamente como "perfect passive participle") e a Grammatical Aid de William Mounce. O grego é o grego; a teologia que se extrai dele é a teologia que ele permite.
+As três implicações teológicas da estrutura.
+1. A voz passiva: a primazia da graça (Sola Gratia)
+O particípio passivo significa que Maria é receptora, não agente, da ação. Ela não produziu essa graça por seu esforço, mérito ou colaboração prévia. Deus é o agente oculto (o que os linguistas chamam de "passivo divino") que a inundou. Esta estrutura preserva integralmente o princípio teológico da primazia da graça, princípio que o protestantismo defende com unhas e dentes sob o nome de Sola Gratia.
+A Imaculada Conceição, longe de contradizê-lo, é sua expressão mais radical: Maria foi totalmente passiva no momento em que recebeu a plenitude da graça, no instante de sua concepção, antes de ter feito qualquer escolha, antes mesmo de existir como consciência.
+2. O tempo perfeito: estabilidade ontológica.
+O tempo perfeito grego é uma das categorias mais sofisticadas da gramática indo-europeia. Não descreve uma ação simplesmente passada (isso seria o aoristo), nem uma ação que continua no presente (isso seria o presente). Descreve uma ação concluída no passado cujos efeitos atingiram um estado permanente e estável no presente.
+Quando Gabriel encontra Maria, ele não está dizendo que ela está se tornando santa naquele momento; está reconhecendo que a ação divina de preenchê-la com a graça foi completamente realizada em algum momento anterior, e que este estado de plenitude permanece firme, estável, fixo.
+A pergunta inevitável: realizada em que momento anterior? A gramática, sozinha, não o diz. A Igreja, que lê este título à luz de toda a Revelação, responde: desde a origem do ser de Maria, sua concepção (Catecismo 491-492). O tempo verbal não força a doutrina; harmoniza-se com ela.
+3. O verbo causativo: a graça recebida em plenitude.
+O verbo charitóo diz que a graça foi dada e agiu em Maria. Somado ao tempo perfeito e ao uso da palavra como nome, a Igreja lê aí uma plenitude que exclui a privação do pecado original: onde há plenitude de luz, a escuridão não tem onde se fixar.
+O contraste decisivo: Maria contra Estêvão, e Maria contra Efésios 1,6.
+A objeção protestante mais comum é: "outros personagens da Bíblia também são chamados de cheios de graça: Estêvão em Atos, capítulo 6, versículo 8, e os cristãos em geral em Efésios 1,6. Por que apenas Maria seria especial?". A resposta está na gramática, e começa pela gramática.
+αβγ Comparação grega: três casos, três estruturas diferentes.
+ESTÊVÃO (Atos, capítulo 6, versículo 8): "pléres cháritos" (πλήρης χάριτος), "cheio de graça" no momento descrito. É uma expressão adjetival composta (adjetivo "pléres" + genitivo "cháritos"). Descreve um estado presente sem implicar nem origem (não fala de quando começou) nem permanência (não diz que continuará).
+EFÉSIOS 1,6: "echarítōsen" (ἐχαρίτωσεν), "agraciou". É a única outra ocorrência do verbo charitóo no Novo Testamento. Mas está no tempo AORISTO (ação pontual no passado, sem implicações de permanência). E está no plural coletivo ("nos agraciou", referente a toda a Igreja). Descreve a abertura geral da graça a toda a humanidade redimida.
+MARIA (Lucas, capítulo 1, versículo 28): "kecharitōmenē" (κεχαριτωμένη), único caso no Novo Testamento em que o verbo charitóo é aplicado a uma pessoa específica no PARTICÍPIO PERFEITO PASSIVO. Designa um estado fixado em sua origem com efeitos permanentes. No Novo Testamento, só aqui é usado como título (Eclesiástico 18,17 usa a palavra, na tradução grega, para um homem comum).
+CONCLUSÃO: no Novo Testamento, só Maria recebe este particípio como título. A escolha do Espírito Santo (que inspirou Lucas) por esta forma rara e tecnicamente carregada não é acidente literário.
+O paralelismo lucano: Maria contra Zacarias.
+São Lucas, no capítulo 1 de seu Evangelho, monta dois relatos de Anunciação em paralelo estrutural: a Anunciação a Zacarias (do nascimento de João Batista) e a Anunciação a Maria (do nascimento de Jesus). O contraste entre os dois revela mais sobre Maria do que qualquer comentário teológico isolado.
+ZACARIAS (Lucas, capítulo 1, versículos 5 a 22)
+Dele e da esposa se diz que eram "justos diante de Deus e observavam irrepreensivelmente todos os mandamentos e preceitos do Senhor" (Lucas, capítulo 1, versículo 6), o ápice da justiça do Antigo Testamento.
+É sacerdote do Templo, exercendo o ofício de oferecer incenso no Santo, junto ao altar do incenso (Lucas, capítulo 1, versículos 9 a 11).
+O anjo o chama pelo seu nome próprio: "Não temas, Zacarias" (Lucas, capítulo 1, versículo 13).
+A santidade dele é medida pelo CUMPRIMENTO da Lei externa ("todos os mandamentos").
+Duvida da palavra do anjo e é punido com mudez até o nascimento de João.
+Representa a santidade ADQUIRIDA: o ápice do que a antiga Lei, sustentada pela graça, podia produzir.
+MARIA (Lucas, capítulo 1, versículos 26 a 38)
+Não recebe nenhuma descrição moral prévia. O anjo a saúda diretamente com um TÍTULO ontológico.
+É uma jovem de Nazaré, sem ofício sacerdotal nem realização pública.
+O anjo a chama por um título que SUBSTITUI o nome próprio: "Salve, Kecharitomene" (Lucas, capítulo 1, versículo 28).
+A santidade dela é uma CONDIÇÃO DE SER ("plenitude de graça"), não cumprimento exterior.
+Faz a pergunta exegética sobre o COMO da concepção e responde com obediência total ("faça-se em mim").
+Representa a santidade INFUNDIDA: operada por Deus na origem do ser, antes de qualquer mérito ou colaboração.
+A diferença é abismal e está deliberadamente construída pelo autor inspirado. Zacarias representa o cume do Antigo Testamento: a santidade humana cooperando ao máximo com a Lei. Maria representa a inauguração do Novo Testamento: a santidade divinamente infundida na origem do ser. Ao omitir o nome de Maria e substituí-lo por kecharitomene, São Lucas, sob inspiração do Espírito Santo, mostra que a santidade de Maria pertence a uma categoria absolutamente superior à do homem mais justo do Antigo Testamento. Ela não é apenas "irrepreensível" como Zacarias; ela é a própria morada da Graça.
+A reação psicológica de Maria: confirmação textual.
+Um detalhe psicológico fascinante consolida a leitura: a reação de Maria à saudação está descrita em Lucas, capítulo 1, versículo 29: "Perturbou-se ela com estas palavras e pois-se a pensar no que significaria semelhante saudação". O texto grego é cirurgicamente preciso: epí tō lógō dietaráchthē: "perturbou-se com a palavra (com o discurso/título)". Maria não se perturba com a visão do anjo (o que seria comum diante de uma teofania, como Zacarias e os pastores de Belém), mas com a saudação específica recebida.
+Por que? Porque o título kecharitomene era avassalador demais para sua humildade compreender de imediato. Note-se que Gabriel imediatamente diz "não temas, Maria" (v. 30), mas é um "não temas" diferente do dito a Zacarias. A Zacarias o anjo precisou tranquilizar diante do temor da majestade divina. A Maria o anjo apenas a acalma da perplexidade do título cósmico que acabou de pronunciar.
+A diferença entre as duas reações é o eco psicológico da diferença ontológica entre Zacarias (justo da Lei, ainda com a tendência ao pecado) e Maria (cheia de graça, em perfeita comunhão com Deus). Como diz 1 João, capítulo 4, versículo 18: "o perfeito amor lança fora o temor".
