@@ -43,7 +43,7 @@ function carrega(sec){
  if(sec.narr)return sec.narr;
  return sec.narr=(async()=>{
   const tempos=await(await fetch('audio/t/'+nome(sec)+'.json')).json();
-  const a=new Audio('audio/'+nome(sec)+'.mp3');a.preload='auto';
+  const a=new Audio('audio/'+nome(sec)+'.mp3');a.preload='none';
   const pal=embrulha(sec),n={sec,a,pal,i:-1,taxa:0};n.taxa=alinha(pal,tempos);sec.dataset.casadas=Math.round(n.taxa*100);
   pal.forEach((p,i)=>{if(p.e.closest('button,a,summary'))return;p.e.classList.add('voz');p.e.addEventListener('click',()=>{mexeu=0;toca(n,p.t/1000)})});
   a.addEventListener('play',()=>{bToca.textContent='Pausar';rotulos();quadro()});
@@ -79,6 +79,9 @@ barra.addEventListener('click',e=>{const f=e.target.dataset.f;if(!atual||!f)retu
 vel.onchange=()=>{if(atual)atual.a.playbackRate=+vel.value};
 
 temas.forEach(sec=>{if(!indice.has(nome(sec)))return;
+ // o trecho aberto já fica pronto: um toque na palavra começa a voz ali, sem precisar do botão
+ const prepara=()=>{if(!sec.hidden)carrega(sec).catch(()=>{})};
+ new MutationObserver(prepara).observe(sec,{attributes:true,attributeFilter:['hidden']});prepara();
  sec.querySelectorAll('.slide').forEach((sl,k)=>{const velho=sl.querySelector('.ouvir');if(!velho)return;
   const b=velho.cloneNode(true);velho.replaceWith(b);b.hidden=false;b.dataset.gravado='1';b.dataset.k=k;
   b.onclick=async()=>{const n=await carrega(sec);
