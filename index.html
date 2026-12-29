@@ -268,4 +268,5 @@ addEventListener('hashchange',()=>{if(!alvo||!tema)return;const txt=plano(alvo).
  const el=[...trilho().children[i].querySelectorAll('.texto p,.texto li,.texto h3,.texto h4,.texto blockquote,.texto .ficha')].find(e=>plano(e.textContent).replace(/[\s•]+/g,'').includes(txt));
  if(el){for(let d=el.parentElement;d;d=d.parentElement)if(d.tagName==='DETAILS')d.open=true;el.classList.add('achado');const s=trilho().children[i];s.scrollTop+=el.getBoundingClientRect().top-s.getBoundingClientRect().top-90}});
 rota();
-</script></body></html>
+</script><script src="narracao.js" defer></script>
+</body></html>
