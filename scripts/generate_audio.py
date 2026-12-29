@@ -5,6 +5,22 @@ import edge_tts
 VOZ = "pt-BR-AntonioNeural"
 SAIDA = pathlib.Path("assets/audio")
 
+def partes(texto, maximo=3000):
+    """Pedaços curtos, para um tropeço do serviço não travar o texto inteiro."""
+    out = [""]
+    for linha in texto.split("\n"):
+        if out[-1] and len(out[-1]) + len(linha) > maximo:
+            out.append("")
+        out[-1] += linha + "\n"
+    return [p for p in out if p.strip()]
+
+async def falar(texto):
+    audio = b""
+    async for m in edge_tts.Communicate(texto, VOZ).stream():
+        if m["type"] == "audio":
+            audio += m["data"]
+    return audio
+
 async def main():
     SAIDA.mkdir(parents=True, exist_ok=True)
     mf = SAIDA / ".manifest.json"
@@ -16,15 +32,21 @@ async def main():
         mp3 = SAIDA / (txt.stem + ".mp3")
         if manifesto.get(txt.stem) == chave and mp3.exists():
             continue
-        for tentativa in range(6):
-            try:
-                await edge_tts.Communicate(texto, VOZ).save(str(mp3))
+        mp3.unlink(missing_ok=True)
+        audio = b""
+        for n, parte in enumerate(partes(texto)):
+            for tentativa in range(6):
+                try:
+                    audio += await asyncio.wait_for(falar(parte), 180)
+                    break
+                except Exception as e:
+                    print("falhou", txt.stem, n, type(e).__name__, flush=True)
+                    await asyncio.sleep(5 * (tentativa + 1))
+            else:
                 break
-            except Exception as e:
-                print("falhou", txt.stem, type(e).__name__)
-                await asyncio.sleep(5 * (tentativa + 1))
         else:
-            mp3.unlink(missing_ok=True)
+            mp3.write_bytes(audio)
+        if not mp3.exists():
             falhas.append(txt.stem)
             continue
         manifesto[txt.stem] = chave
