@@ -1,56 +1,38 @@
-“Antes que existisse a Bíblia tal como a conhecemos, existia a Igreja que a estava escrevendo, discernindo e preservando. Perguntar de onde veio a Bíblia é perguntar como Deus, através de homens concretos em séculos concretos, fixou Sua Palavra em um livro que atravessaria o tempo.”
-A Bíblia que hoje seguramos nas mãos (seja em sua versão católica de 73 livros, seja em sua versão protestante de 66) não se materializou sozinha como um volume único, encadernado e pronto. Ela é o resultado de um processo histórico que durou mais de quinze séculos: desde os textos mais antigos do Antigo Testamento (cerca de 1450 antes de Cristo, pela datação tradicional) até a fixação do cânon do Novo Testamento (entre os séculos IV e V depois de Cristo) e, depois, até as decisões definitivas dos concílios cristãos. Compreender esse processo é indispensável para qualquer cristão que deseje saber por que sua Bíblia tem exatamente os livros que tem, nem mais, nem menos.
-Este capítulo apresenta a história da formação da Bíblia em três etapas:
-a escrita dos livros individuais, em ordem cronológica;
-o processo de discernimento que separou os livros inspirados dos meramente humanos ou heréticos nos séculos III e IV depois de Cristo;
-a grande divergência sobre o cânon do Antigo Testamento e a Sola Scriptura que dividiu católicos e protestantes no século XVI.
-Ao final, examina-se o papel de Martinho Lutero na Reforma, não como caricatura, mas com honestidade histórica, reconhecendo tanto as razões legítimas de sua revolta quanto os pontos em que sua decisão foi controversa. Como nos capítulos anteriores, o objetivo é dar ao leitor as ferramentas para julgar por si mesmo.
-Antes de mergulhar nos detalhes, é útil ter uma visão panorâmica. A Bíblia foi escrita ao longo de aproximadamente 1.500 anos, por mais de quarenta autores diferentes, em três línguas (hebraico, aramaico e grego), em três continentes (Ásia, África e Europa). Sua formação como livro único passou por cinco grandes momentos históricos:
-cerca de 1450 antes de Cristo.
-Início da escrita do Antigo Testamento.
-A tradição atribui a Moisés a redação do Pentateuco (Gênesis a Deuteronômio), por volta de 1450 antes de Cristo Estudos modernos discutem datas e fontes. Muitos estudiosos datam a redação final bem depois, entre o exílio e o período persa, a partir de tradições mais antigas.
-Séc. III antes de Cristo.
-A Septuaginta (LXX)
-Em Alexandria, no Egito, judeus da diáspora traduzem as Escrituras hebraicas para o grego, língua comum do Mediterrâneo. Esta tradução, a Septuaginta (setenta, pela tradição de que setenta tradutores a fizeram), foi feita aos poucos, entre os séculos III e II antes de Cristo Os grandes códices cristãos que a conservam trazem os deuterocanônicos. Ela se tornou a Bíblia dos judeus helenizados e, depois, dos cristãos.
-cerca de 45-95 depois de Cristo.
-Escrita do Novo Testamento.
-Em apenas cerca de 50 anos, todos os 27 livros do Novo Testamento são compostos. Começa com as primeiras cartas de Paulo (Gálatas, Tessalonicenses) e termina com o Apocalipse de João, provavelmente em torno do ano 95 depois de Cristo Os Evangelhos são escritos entre os anos 55 e 90 depois de Cristo.
-Séc. II-IV.
-Discernimento e circulação.
-Os livros do Novo Testamento circulam de igreja em igreja, junto com muitos textos apócrifos. A Igreja começa a discernir o que é inspirado do que não é, baseando-se em três critérios: origem apostólica, ortodoxia doutrinal e aceitação universal nas liturgias.
-367-397 depois de Cristo.
-Fixação do cânon.
-A Carta Festal 39 de Atanásio (367) lista pela primeira vez os 27 livros exatos do Novo Testamento. Uma lista ligada ao Papa Dâmaso e a Roma (382) tem origem discutida. Hipona (393) e Cartago (397), com a participação de Agostinho, adotam a lista dos 73 livros. Nasce, no plano institucional, a Bíblia cristã como hoje a conhecemos.
-405 depois de Cristo.
-A Vulgata Latina.
-São Jerônimo, que começara revisando os Evangelhos a pedido do Papa Dâmaso, conclui a tradução do Antigo Testamento a partir do hebraico; os deuterocanônicos que ele não traduziu (só traduziu Tobias e Judite) entram na Vulgata na versão latina antiga. A Vulgata se torna a Bíblia padrão da cristandade ocidental por mais de mil anos.
-1517-1546.
-A Reforma e a divisão do cânon.
-Martinho Lutero tira de sete livros do Antigo Testamento (os deuterocanônicos) o reconhecimento de que são Palavra de Deus inspirada; não os elimina da sua Bíblia (1534), mas os desloca para uma seção à parte, como "apócrifos", livros que, segundo ele, não se igualam à Sagrada Escritura, mas são úteis e bons de ler.
-As edições protestantes posteriores acabam por suprimi-los de vez, alinhando-se ao cânon hebraico restrito que emergiu do judaísmo rabínico pós-70 depois de Cristo, formado em resposta à destruição do Templo de Jerusalém. Este cânon mais estreito consolidou-se gradualmente em academias rabínicas como a de Jâmnia (Yavneh), sem os livros que circulavam em grego (a expressão rabínica "sujar as mãos" indicava, ao contrário, os livros tidos por sagrados); a ideia de um "concílio de Jâmnia" que tenha fixado o cânon foi abandonada pelos estudiosos.
-Em resposta, o Concílio de Trento (1546) reafirma solenemente o cânon histórico de 73 livros como dogma da Igreja Católica. As Bíblias católicas e protestantes passam a divergir em sete livros do Antigo Testamento.
-Neste capítulo.
-De onde veio a Bíblia, e quem disse quais livros fazem parte dela?
-A ordem em que os livros foram escritos.
-Como a Igreja reconheceu o cânon e o que ficou de fora.
-Por que a Bíblia católica tem mais livros que a protestante.
-A Reforma de Lutero e a resposta do Concílio de Trento.
-Palavras deste capítulo.
+Quem disse quais livros são a Bíblia?
+Uma história para ilustrar.
+“Vocês enfiaram sete livros na Bíblia”, disse o primo batista. “Os judeus não os têm, e foi a eles que Deus confiou a palavra (Romanos, capítulo 3, versículo 2). Está resolvido.”
+“Está quase bem argumentado”, disse o tio do Beto. “Qual era a lista dos judeus no tempo de Jesus?”
+“A de hoje.”
+“Em Qumrã se copiavam Tobias e o Eclesiástico junto dos outros. Os cristãos de língua grega liam uma Bíblia que trazia esses livros. Não havia ainda uma lista fechada para todos.” Ele abriu a Carta aos Hebreus. “Leia o capítulo 11, versículo 35.”
+O primo leu: “Alguns foram torturados, por recusarem ser libertados, movidos pela esperança de uma ressurreição mais gloriosa”.
+“Onde, na sua Bíblia, alguém é torturado, recusa a liberdade e fala de ressurreição?”
+O primo folheou Reis, depois Daniel.
+“Na minha está no segundo dos Macabeus, capítulo 7: sete irmãos e a mãe. O autor de Hebreus põe essa gente na galeria da fé, ao lado de Abraão.”
+“Aludir não é canonizar. Paulo cita poetas pagãos.”
+“É verdade, e por isso o versículo sozinho não fecha a lista. Mostra que o livro não era estranho aos apóstolos. Quem fecha é a mesma Igreja que fechou o Novo Testamento, e que você seguiu nos vinte e sete.”
+Antes de começar.
+Se você ama a Bíblia e a lê todos os dias, guarde isso. É a melhor coisa que um cristão pode fazer. O que este capítulo pede é só uma pergunta a mais: como é que esse livro chegou até a sua mão, e quem decidiu o que está nele?
+“Antes que existisse o livro, existia a Voz. Antes que houvesse o cânon, havia a Igreja que o discernia.” Perguntar de onde veio a Bíblia é perguntar como Deus, por homens concretos em séculos concretos, fixou a sua Palavra num livro que atravessaria o tempo.
+Palavras deste capítulo:
 Cânon: a lista oficial dos livros que fazem parte da Bíblia.
 Concílio: reunião dos bispos para decidir questões de fé e de vida da Igreja.
-Sola Scriptura: expressão em latim, “somente a Escritura”: a ideia protestante de que só a Bíblia é regra final da fé.
+Sola Scriptura: “somente a Escritura”, a ideia protestante de que só a Bíblia é regra final da fé.
 Septuaginta: a antiga tradução grega do Antigo Testamento, muito usada pelos primeiros cristãos.
 Deuterocanônicos: sete livros do Antigo Testamento que estão na Bíblia católica e não na protestante.
-A Ordem Cronológica dos Livros Bíblicos.
-A ordem em que os livros aparecem na Bíblia (Pentateuco, Históricos, Sapienciais, Proféticos, Evangelhos, Atos, Epístolas, Apocalipse) não corresponde à ordem em que foram escritos. As datas abaixo são aproximadas, muitos livros passaram por longos processos de redação e compilação, e alguns têm datas debatidas entre estudiosos. Mas a sequência geral é amplamente aceita por biblistas católicos e protestantes.
-Antigo Testamento (cerca de 1450-100 antes de Cristo)
-Pentateuco e Históricos antigos: Jó (cerca de 1500–1000 antes de Cristo, data muito debatida); Pentateuco: Gênesis, Êxodo, Levítico, Números, Deuteronômio (cerca de 1445–1405 antes de Cristo); Josué (cerca de 1390 antes de Cristo); Juízes (cerca de 1050 antes de Cristo); Rute (cerca de 1000 antes de Cristo); 1 e 2 Samuel (cerca de 930 antes de Cristo).
-Sapienciais e poéticos: Salmos (cerca de 1000–400 antes de Cristo, múltiplos autores e épocas); Cantares (cerca de 950 antes de Cristo); Provérbios (cerca de 950 antes de Cristo); Eclesiastes (tradicionalmente cerca de 935 antes de Cristo; muitos estudiosos o datam do séc. III antes de Cristo).
-Profetas menores antigos: Obadias (cerca de 845 antes de Cristo); Joel (cerca de 830 antes de Cristo); Jonas (cerca de 760 antes de Cristo); Amós (cerca de 755 antes de Cristo); Oseias (cerca de 725 antes de Cristo); Miqueias (cerca de 700 antes de Cristo).
-Profetas maiores e contemporâneos: Isaías (cerca de 740–680 antes de Cristo); Naum (cerca de 650 antes de Cristo); Sofonias (cerca de 630 antes de Cristo); Habacuque (cerca de 605 antes de Cristo); Jeremias e Lamentações (cerca de 585–570 antes de Cristo); Ezequiel (cerca de 570 antes de Cristo); 1 e 2 Reis (cerca de 560–550 antes de Cristo); Daniel (tradicionalmente cerca de 535 antes de Cristo; muitos estudiosos o datam de cerca de 165 antes de Cristo).
-Pós-exílio: Ageu (cerca de 520 antes de Cristo); Zacarias (cerca de 515 antes de Cristo); 1 e 2 Crônicas (cerca de 450 antes de Cristo); Esdras e Neemias (cerca de 440 antes de Cristo); Ester (cerca de 430 antes de Cristo); Malaquias (cerca de 430 antes de Cristo). Deuterocanônicos (no cânon católico, ortodoxo): Tobias, Judite, Sabedoria, Eclesiástico (Sirácida), Baruc, 1 e 2 Macabeus (cerca de 300–100 antes de Cristo). Acrescentam-se também partes específicas de Daniel e Ester. Não incluídos no cânon protestante.
-Novo Testamento (cerca de 45; 95 depois de Cristo)
-Primeiras cartas (anos 40-50): Tiago (data debatida; a tradição o põe cerca de 45–49 depois de Cristo); Gálatas (cerca de 49 depois de Cristo); 1 e 2 Tessalonicenses (cerca de 51 depois de Cristo). Cartas paulinas principais (anos 50): 1 e 2 Coríntios (cerca de 55 depois de Cristo); Romanos (cerca de 57 depois de Cristo). Evangelhos e Atos (anos 55-70): Marcos (cerca de 55–65 depois de Cristo, o primeiro Evangelho escrito); Lucas (cerca de 60–63 depois de Cristo); Atos (cerca de 63 depois de Cristo);
-Mateus (cerca de 60–70 depois de Cristo). Cartas da prisão e pastorais (anos 60): Efésios, Filipenses, Colossenses, Filemom (cerca de 60–62 depois de Cristo); 1 Timóteo, Tito (cerca de 63–65 depois de Cristo); 1 Pedro (cerca de 64 depois de Cristo); 2 Pedro (cerca de 65–67 depois de Cristo pela tradição; muitos estudiosos o datam mais tarde); 2 Timóteo (cerca de 66–67 depois de Cristo); Hebreus (cerca de 67–69 depois de Cristo). Escritos finais (anos 70-95): Judas (cerca de 70–80 depois de Cristo); Evangelho de João (cerca de 85–90 depois de Cristo); 1, 2 e 3 João (cerca de 90 depois de Cristo); Apocalipse (cerca de 95 depois de Cristo, último livro do NT).
-Vale registrar três observações importantes. Primeira: o primeiro escrito do Novo Testamento (1 Tessalonicenses ou Gálatas, para a maioria dos estudiosos; Tiago pode ser igualmente antigo) é cerca de quinze anos posterior à crucificação de Cristo. Durante esse intervalo, o cristianismo se transmitiu exclusivamente por tradição oral e por cartas perdidas que nunca chegaram até nós, fato que ambas as tradições, católica e protestante, reconhecem.
-Segunda: o Evangelho mais antigo (Marcos) foi escrito cerca de 25-30 anos após os eventos que narra, baseando-se na pregação oral dos apóstolos (especialmente Pedro, segundo a tradição patrística antiga preservada por Papias e Ireneu). Terceira: o último livro do NT (Apocalipse) foi escrito quando o apóstolo João, o último dos Doze ainda vivo, já era idoso, fechando o período da revelação apostólica.
+Quando foi escrita.
+A Bíblia caiu pronta do céu?
+Não. A Bíblia que seguramos, de 73 livros na versão católica e 66 na protestante, não apareceu encadernada. Foi escrita ao longo de uns 1.500 anos, por mais de quarenta autores, em três línguas (hebraico, aramaico e grego) e em três continentes (Ásia, África e Europa). Os momentos grandes foram estes:
+Por volta de 1450 antes de Cristo (pela datação tradicional): a tradição atribui a Moisés o Pentateuco. Muitos estudiosos datam a redação final bem depois, entre o exílio e o período persa, a partir de tradições mais antigas.
+Séculos III e II antes de Cristo: em Alexandria, judeus traduzem as Escrituras para o grego, a língua comum do Mediterrâneo. É a Septuaginta, assim chamada pela tradição dos setenta tradutores. Os grandes códices cristãos que a conservam trazem os deuterocanônicos. Ela se tornou a Bíblia dos judeus de língua grega e depois dos cristãos.
+Por volta dos anos 45 a 95 depois de Cristo: em uns cinquenta anos se escrevem os 27 livros do Novo Testamento. Os Evangelhos, entre os anos 55 e 90; o Apocalipse, por volta de 95.
+Séculos II a IV: os livros circulam de igreja em igreja, junto com muitos apócrifos, e a Igreja vai discernindo.
+Fim do século IV: a lista se fixa.
+Ano 405: São Jerônimo termina a Vulgata. Começou revisando os Evangelhos a pedido do papa Dâmaso e traduziu o Antigo Testamento do hebraico; dos deuterocanônicos traduziu só Tobias e Judite, e os outros entraram na versão latina antiga. A Vulgata foi a Bíblia do Ocidente por mais de mil anos.
+1517 a 1546: a Reforma e a divisão da lista.
+Em que ordem os livros foram escritos?
+A ordem da estante não é a ordem da escrita. As datas são aproximadas, vários livros têm redações longas e algumas são debatidas.
+No Antigo Testamento: Jó (entre 1500 e 1000 antes de Cristo, muito debatido); Gênesis a Deuteronômio (pela tradição, por volta de 1445 a 1405); Josué (por volta de 1390); Juízes (1050); Rute (1000); os Salmos (de 1000 a 400, de vários autores); Cantares e Provérbios (950); 1 e 2 Samuel (930); Eclesiastes (tradicionalmente 935; muitos o põem no século III).
+Depois os profetas: Obadias (845), Joel (830), Jonas (760), Amós (755), Isaías (740 a 680), Oseias (725), Miqueias (700), Naum (650), Sofonias (630), Habacuque (605), Jeremias e Lamentações (585 a 570), Ezequiel (570), 1 e 2 Reis (560 a 550), Daniel (tradicionalmente 535; muitos o põem em 165). Depois do exílio: Ageu (520), Zacarias (515), 1 e 2 Crônicas (450), Esdras e Neemias (440), Ester e Malaquias (430).
+Entre 300 e 100 antes de Cristo, Tobias, Judite, Sabedoria, Eclesiástico, Baruc e 1 e 2 Macabeus, e partes de Daniel e Ester: católicos e ortodoxos os têm; os protestantes não.
+No Novo: nos anos 40 e 50, Tiago (a data é debatida; a tradição o põe entre 45 e 49), Gálatas (49), 1 e 2 Tessalonicenses (51), 1 e 2 Coríntios (55), Romanos (57). Entre 55 e 70, Marcos (o primeiro Evangelho), Lucas (60 a 63), Atos (63) e Mateus (60 a 70). Nos anos 60, Efésios, Filipenses, Colossenses, Filemom, 1 Timóteo, Tito, 1 e 2 Pedro (muitos datam 2 Pedro mais tarde), 2 Timóteo e Hebreus. Entre 70 e 95, Judas, o Evangelho de João, as três cartas de João e o Apocalipse.
+Três coisas merecem atenção. O primeiro escrito do Novo Testamento é uns quinze anos posterior à cruz: nesse tempo a fé passou de boca em boca e por cartas que se perderam, e as duas tradições o reconhecem. O Evangelho mais antigo, Marcos, vem uns 25 a 30 anos depois dos fatos, apoiado na pregação dos apóstolos, especialmente de Pedro, como contam Papias e Santo Irineu. E o Apocalipse fecha o tempo dos apóstolos, quando João já era idoso.

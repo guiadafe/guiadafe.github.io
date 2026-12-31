@@ -1,31 +1,16 @@
-O Discernimento dos Livros: Como a Igreja Reconheceu o Cânon.
-Aqui está o ponto mais importante para entender por que a Bíblia tem os livros que tem: durante os primeiros séculos, circulavam dezenas de textos cristãos, alguns inspirados, outros úteis mas não inspirados, outros heréticos. Não havia um índice baixado do céu. A Igreja, ao longo de cerca de três séculos, foi discernindo, em assembleias, sob a orientação dos bispos, quais escritos pertenciam ao depósito inspirado. Este processo é factual e historicamente documentado, e reconhecido por estudiosos de todas as tradições cristãs.
-Os Três Critérios Clássicos.
-1. Origem Apostólica: o livro deveria ter sido escrito por um apóstolo (Mateus, João, Pedro, Paulo) ou por um discípulo direto deles (Marcos, discípulo de Pedro; Lucas, discípulo de Paulo). Este critério explica por que livros tardios, ainda que ortodoxos, ficaram de fora, como o Pastor de Hermas (séc. II) ou as Cartas de Inácio de Antioquia (cerca de 107 depois de Cristo). Por mais santos e úteis, não eram apostólicos.
-2. Ortodoxia Doutrinal: o conteúdo deveria ser coerente com o ensinamento que a Igreja já havia recebido oralmente dos apóstolos. Este critério eliminou todos os evangelhos gnósticos (Tomé, Filipe, Maria Madalena, Judas) que pregavam doutrinas contrárias à Encarnação, à Trindade e à criação como obra do Deus único.
-3. Catolicidade (Aceitação Universal): o livro deveria ser lido publicamente na liturgia de todas as igrejas, em todas as regiões. Textos lidos apenas por uma comunidade isolada (mesmo que ortodoxos) ficavam de fora. Este critério explica por que alguns livros, como Hebreus e Apocalipse, levaram mais tempo para serem aceitos: havia regiões que os usavam pouco.
-Os Marcos Históricos do Discernimento.
-cerca de 170 depois de Cristo.
-Cânon Muratoriano.
-Uma das listas mais antigas de livros do NT, num manuscrito latino de Milão. A data tradicional é cerca de 170; alguns a levam ao séc. IV. Omite Hebreus, Tiago e 1 e 2 Pedro. Inclui a Sabedoria de Salomão e aceita o Apocalipse de Pedro com reservas.
-cerca de 180 depois de Cristo.
-Ireneu de Lyon.
-Em Contra as Heresias, defende a inspiração dos quatro Evangelhos (Mateus, Marcos, Lucas, João) contra os gnósticos que pretendiam acrescentar outros. É a primeira defesa sistemática do cânon evangélico tal como hoje o temos.
-cerca de 325 depois de Cristo.
-Eusébio de Cesareia.
-Em sua História Eclesiástica, classifica os livros em três categorias: aceitos (homologoumena), disputados (antilegomena) e rejeitados. Entre os disputados estavam Tiago, Judas, 2 Pedro e 2 e 3 João. Sobre o Apocalipse, Eusébio hesita; sobre Hebreus, nota que alguns em Roma negavam a autoria paulina.
-367 depois de Cristo.
-Carta Festal 39 de Atanásio.
-Atanásio de Alexandria envia sua carta pascal anual aos bispos do Egito e lista os 27 livros do NT como hoje os conhecemos, sem exceções nem adições. É o primeiro testemunho documentado dessa lista. O AT da mesma carta é mais curto: deixa de fora Tobias, Judite, Sabedoria e Eclesiástico (e também Ester), que ele manda ler aos catecúmenos, e não menciona Macabeus; em compensação, põe Baruc dentro do cânon.
-382 depois de Cristo.
-Concílio de Roma.
-Sob o Papa Dâmaso I, um sínodo em Roma é tradicionalmente ligado a uma lista dos 73 livros (46 do AT, com os deuterocanônicos, e 27 do NT), transmitida pelo Decreto Gelasiano. A origem e a data desse texto são discutidas (alguns o situam no séc. VI). Por isso os estudiosos se apoiam sobretudo em Hipona, Cartago e na carta de Inocêncio I.
-393 depois de Cristo.
-Concílio de Hipona.
-Em assembleia regional de bispos africanos (com Agostinho, então presbítero), adota-se a lista dos livros bíblicos. As atas de Hipona se perderam. Conhecemos a lista pelo resumo lido em Cartago, em 397.
-397 depois de Cristo.
-Concílio de Cartago (3º)
-Confirma novamente a lista. Os cânones do concílio são preservados e citados em toda a Idade Média como base do cânon ocidental. Posteriormente, o Concílio de Cartago de 419 volta a confirmá-los.
-405 depois de Cristo.
-Jerônimo conclui a Vulgata.
-A tradução latina completa da Bíblia é finalizada. Embora Jerônimo tivesse reservas pessoais sobre os deuterocanônicos (preferindo o cânon hebraico mais curto), a Vulgata os manteve. Ele traduziu Tobias e Judite. Os demais entraram a partir do texto latino antigo. A Vulgata se torna a Bíblia oficial do Ocidente cristão pelos próximos mil anos.
+Como se reconheceu.
+Como a Igreja soube quais livros eram de Deus?
+Não houve índice caído do céu. Nos primeiros séculos circulavam dezenas de textos, uns inspirados, outros bons sem serem inspirados, outros heréticos. A Igreja foi discernindo, em assembleias, sob a orientação dos bispos. Isso é história documentada, que estudiosos de todas as tradições reconhecem. Três critérios pesaram:
+1. Origem apostólica: escrito por um apóstolo ou por um discípulo direto, como Marcos, discípulo de Pedro, e Lucas, discípulo de Paulo. Por isso livros ortodoxos e tardios, como o Pastor de Hermas ou as cartas de Santo Inácio, ficaram de fora.
+2. Doutrina reta: coerente com o que a Igreja já tinha recebido de boca dos apóstolos. Caíram assim os evangelhos gnósticos.
+3. Catolicidade: lido na liturgia de todas as igrejas. O que só uma comunidade lia ficava fora. Hebreus e Apocalipse demoraram porque havia regiões que os usavam pouco.
+Quais foram os marcos?
+Cânon Muratoriano (a data tradicional é por volta de 170; alguns o levam ao século IV): uma das listas mais antigas. Omite Hebreus, Tiago e 1 e 2 Pedro, inclui a Sabedoria e aceita com reservas um Apocalipse de Pedro.
+Santo Irineu (por volta de 180), em Contra as Heresias, defende os quatro Evangelhos, e só eles, contra os gnósticos. É a primeira defesa sistemática dos quatro.
+Eusébio de Cesareia (por volta de 325) separa os livros em aceitos, disputados e rejeitados. Disputados: Tiago, Judas, 2 Pedro, 2 e 3 João. Hesita sobre o Apocalipse e nota que alguns em Roma negavam que Hebreus fosse de Paulo.
+Santo Atanásio, na Carta Festal 39 (367), é o primeiro a listar exatamente os 27 livros do Novo Testamento. O Antigo dele, porém, é mais curto: põe Baruc dentro e deixa de fora Tobias, Judite, Sabedoria, Eclesiástico e Ester, que manda ler aos catecúmenos, e não cita Macabeus.
+Um sínodo em Roma, sob o papa Dâmaso (382), é tradicionalmente ligado a uma lista de 73 livros, transmitida pelo Decreto Gelasiano. A origem e a data são discutidas, alguns a põem no século VI. Por isso os estudiosos se apoiam sobretudo no que vem a seguir.
+Hipona (393), com Santo Agostinho ainda presbítero, adota a lista; as atas se perderam e a conhecemos pelo resumo lido em Cartago.
+Cartago (397) a confirma, os cânones foram preservados e citados por toda a Idade Média, e Cartago de 419 volta a confirmar.
+O papa Inocêncio I, escrevendo ao bispo Exupério (405), traz a mesma lista.
+No mesmo ano, a Vulgata de Jerônimo fica completa. Jerônimo tinha reservas sobre os deuterocanônicos, mas a Vulgata os manteve.
