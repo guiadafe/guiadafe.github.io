@@ -1,7 +1,7 @@
 // Narração gravada: o texto se colore e um toque na palavra leva a voz até ela.
 // Onde ainda não há gravação, o botão continua com a voz do aparelho.
 (async()=>{
-let indice;try{indice=new Set(await(await fetch('audio/indice.json',{cache:'no-cache'})).json())}catch(e){return}
+let indice;try{indice=await(await fetch('audio/indice.json',{cache:'no-cache'})).json()}catch(e){return}
 const est=document.createElement('style');est.textContent=`w.lida{color:var(--accent)}w.agora{background:#f0c96a;color:#2b2a3a;border-radius:.2em}w.voz{cursor:pointer}
 #narra{flex:0 0 auto;display:flex;gap:.45rem;justify-content:center;align-items:center;flex-wrap:wrap;background:var(--card);border-top:1px solid var(--rule);padding:.45rem}
 #narra[hidden]{display:none}#narra button,#narra select{font:inherit;font-size:.95rem;padding:.3rem .75rem;border:1px solid var(--accent);border-radius:999px;background:var(--card);color:var(--accent)}`;
@@ -42,8 +42,8 @@ function alinha(pal,tempos){
 function carrega(sec){
  if(sec.narr)return sec.narr;
  return sec.narr=(async()=>{
-  const tempos=await(await fetch('audio/t/'+nome(sec)+'.json')).json();
-  const a=new Audio('audio/'+nome(sec)+'.mp3');a.preload='none';
+  const tempos=await(await fetch('audio/t/'+nome(sec)+'.json?v='+indice[nome(sec)])).json();
+  const a=new Audio('audio/'+nome(sec)+'.mp3?v='+indice[nome(sec)]);a.preload='none';
   const pal=embrulha(sec),n={sec,a,pal,i:-1,taxa:0};n.taxa=alinha(pal,tempos);sec.dataset.casadas=Math.round(n.taxa*100);
   pal.forEach((p,i)=>{if(p.e.closest('button,a,summary'))return;p.e.classList.add('voz');p.e.addEventListener('click',()=>{mexeu=0;toca(n,p.t/1000)})});
   a.addEventListener('play',()=>{bToca.textContent='Pausar';rotulos();quadro()});
@@ -78,7 +78,7 @@ barra.addEventListener('click',e=>{const f=e.target.dataset.f;if(!atual||!f)retu
  if(f==='toca'){a.paused?toca(atual):a.pause()}else if(f==='fecha')fecha();else{a.currentTime=Math.max(0,a.currentTime+(f==='vai'?10:-10));pinta(atual)}});
 vel.onchange=()=>{if(atual)atual.a.playbackRate=+vel.value};
 
-temas.forEach(sec=>{if(!indice.has(nome(sec)))return;
+temas.forEach(sec=>{if(!indice[nome(sec)])return;
  // o trecho aberto já fica pronto: um toque na palavra começa a voz ali, sem precisar do botão
  const prepara=()=>{if(!sec.hidden)carrega(sec).catch(()=>{})};
  new MutationObserver(prepara).observe(sec,{attributes:true,attributeFilter:['hidden']});prepara();
