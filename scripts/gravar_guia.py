@@ -65,7 +65,8 @@ async def main(lote, total):
     MARCAS.mkdir(parents=True, exist_ok=True)
     TEMPOS.mkdir(exist_ok=True)
     falhas, ultimo = [], time.time()
-    for txt in sorted(pathlib.Path("guia").glob("*.txt"))[lote::total]:
+    fim = {"cap06", "cap07", "cap08", "cap19", "cap21", "cap22", "cap23"}  # texto ainda pode mudar: gravar por último
+    for txt in sorted(sorted(pathlib.Path("guia").glob("*.txt"))[lote::total], key=lambda p: p.name[:5] in fim):
         texto = txt.read_text(encoding="utf-8").strip()
         chave = hashlib.sha256((VOZ + "C2\n" + texto).encode()).hexdigest()
         mp3, marca = SAIDA / (txt.stem + ".mp3"), MARCAS / txt.stem
