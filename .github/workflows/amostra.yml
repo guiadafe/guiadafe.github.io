@@ -1,0 +1,22 @@
+name: Amostra de voz
+on:
+  push:
+    branches: [teste-voz-antonio]
+    paths: ["amostra/**.json", ".github/workflows/amostra.yml"]
+permissions:
+  contents: write
+jobs:
+  gravar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --upgrade edge-tts
+      - run: python amostra/gravar.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add amostra && git commit -qm "Amostra gravada" && git pull -q --rebase && git push -q
